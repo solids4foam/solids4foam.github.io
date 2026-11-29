@@ -98,12 +98,18 @@ documentation/material-models/linearElastic.md:
     page: '/documentation/material-models/'
   - from: '../../README.md'
     page: '/documentation/material-models/mechanical-law.html'
+  - from: '../logStrainMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
 
 documentation/material-models/linearElasticMisesPlastic.md:
   - from: '../../../../../tutorials/solids/elastoplasticity/perforatedPlate/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/elastoplasticity/perforatedPlate.html'
   - from: '../../../materialModels/README.md'
     page: '/documentation/material-models/'
+  - from: '../logStrainMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
 
 documentation/material-models/linearElasticMohrCoulombPlastic.md:
   - from: '../../../../../tutorials/solids/poroelasticity/stripFooting/README.md'
@@ -240,6 +246,9 @@ documentation/material-models/README.md:
     page: '/documentation/material-models/linearElasticMisesPlastic.html'
   - from: '../mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMohrCoulombPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMohrCoulombPlastic.html'
+  - from: '../mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
   - from: '../mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/neoHookeanElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/neoHookeanElastic.html'
   - from: '../mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/neoHookeanElasticMisesPlasticMechanicalConstitutiveLaw/README.md'
