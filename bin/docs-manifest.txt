@@ -34,7 +34,7 @@ documentation/material-models/neoHookeanElastic.md                              
 documentation/material-models/neoHookeanElasticMisesPlastic.md                       src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/neoHookeanElasticMisesPlasticMechanicalConstitutiveLaw/README.md
 documentation/material-models/OgdenElastic.md                                        src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/OgdenElasticMechanicalConstitutiveLaw/README.md
 documentation/material-models/poroMechanicalLaw.md                                   src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/poroMechanicalLawMechanicalConstitutiveLaw/README.md
-documentation/material-models/README.md                                              src/solids4FoamModels/materialModels/README.md
+documentation/material-models/README.md                                              src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md
 documentation/material-models/StVenantKirchhoffElastic.md                            src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/StVenantKirchhoffElasticMechanicalConstitutiveLaw/README.md
 documentation/material-models/thermoMechanicalLaw.md                                 src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/thermoMechanicalLawMechanicalConstitutiveLaw/README.md
 documentation/material-models/viscousHookeanElastic.md                               src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHookeanElasticMechanicalConstitutiveLaw/README.md

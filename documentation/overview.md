@@ -129,10 +129,11 @@ solids4foam
         ├── fluidModels
         ├── fluidSolidInterfaces
         ├── functionObjects
-        ├── materialModels
+        ├── mechanicalConstitutiveLaw
         ├── numerics
         ├── physicsModel
-        └── solidModels
+        ├── solidModels
+        └── thermalModel
 ```
 
 ---
