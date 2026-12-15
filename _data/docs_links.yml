@@ -323,12 +323,6 @@ tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md:
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/cavityFlexibleBottom/verification'
 
 tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md:
-  - from: './verification/reference/fsi2_iqnils_mesh_2x_history.png'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/TurekHron2006/verification/reference/fsi2_iqnils_mesh_2x_history.png'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/TurekHron2006/verification/reference/fsi2_iqnils_mesh_2x_history.png'
-  - from: './verification/reference/iqnils_mesh_2x_history.png'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/TurekHron2006/verification/reference/iqnils_mesh_2x_history.png'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/TurekHron2006/verification/reference/iqnils_mesh_2x_history.png'
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/TurekHron2006/verification'
 
