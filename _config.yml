@@ -84,7 +84,6 @@ relative_links:
     - documentation/material-models/thermoMechanicalLaw.md
     - documentation/material-models/viscousHookeanElastic.md
     - documentation/solid-models/coupledPressureDisplacementSolid.md
-    - documentation/solid-models/coupledUnsLinGeomLinearElasticSolid.md
     - documentation/solid-models/kirchhoffPlateSolid.md
     - documentation/solid-models/linGeomTotalDispSolid.md
     - documentation/solid-models/nonLinGeomTotalLagTotalDispSolid.md

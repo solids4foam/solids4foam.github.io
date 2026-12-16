@@ -39,7 +39,6 @@ documentation/material-models/StVenantKirchhoffElastic.md                       
 documentation/material-models/thermoMechanicalLaw.md                                 src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/thermoMechanicalLawMechanicalConstitutiveLaw/README.md
 documentation/material-models/viscousHookeanElastic.md                               src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHookeanElasticMechanicalConstitutiveLaw/README.md
 documentation/solid-models/coupledPressureDisplacementSolid.md                       src/solids4FoamModels/solidModels/coupledPressureDisplacementSolid/README.md
-documentation/solid-models/coupledUnsLinGeomLinearElasticSolid.md                    src/solids4FoamModels/solidModels/coupledUnsLinGeomLinearElasticSolid/README.md
 documentation/solid-models/kirchhoffPlateSolid.md                                    src/solids4FoamModels/solidModels/kirchhoffPlateSolid/README.md
 documentation/solid-models/linGeomTotalDispSolid.md                                  src/solids4FoamModels/solidModels/linGeomTotalDispSolid/README.md
 documentation/solid-models/nonLinGeomTotalLagTotalDispSolid.md                       src/solids4FoamModels/solidModels/nonLinGeomTotalLagTotalDispSolid/README.md
