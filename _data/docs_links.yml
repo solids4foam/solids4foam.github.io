@@ -305,6 +305,10 @@ documentation/material-models/viscousHookeanElastic.md:
   - from: '../../README.md'
     page: '/documentation/material-models/mechanical-law.html'
 
+documentation/solid-models/coupledPressureDisplacementSolid.md:
+  - from: '../linGeomTotalDispSolid/README.md'
+    page: '/documentation/solid-models/linGeomTotalDispSolid.html'
+
 tutorials/more-tutorials/fluid-solid-interaction/3dTube.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/3dTube/verification'
