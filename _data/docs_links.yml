@@ -244,6 +244,9 @@ documentation/material-models/README.md:
     src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/isotropicFungElasticMechanicalConstitutiveLaw/README.md'
   - from: 'linearElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElastic.html'
+  - from: 'linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
   - from: 'linearElasticMisesPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMisesPlastic.html'
   - from: 'linearElasticMohrCoulombPlasticMechanicalConstitutiveLaw/README.md'
@@ -306,6 +309,10 @@ documentation/material-models/viscousHookeanElastic.md:
     page: '/documentation/material-models/mechanical-law.html'
   - from: '../README.md'
     page: '/documentation/material-models/'
+
+documentation/solid-models/coupledPressureDisplacementSolid.md:
+  - from: '../linGeomTotalDispSolid/README.md'
+    page: '/documentation/solid-models/linGeomTotalDispSolid.html'
 
 documentation/under-the-hood/README.md:
   - from: 'mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md'

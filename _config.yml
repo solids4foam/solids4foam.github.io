@@ -84,7 +84,6 @@ relative_links:
     - documentation/material-models/thermoMechanicalLaw.md
     - documentation/material-models/viscousHookeanElastic.md
     - documentation/solid-models/coupledPressureDisplacementSolid.md
-    - documentation/solid-models/coupledUnsLinGeomLinearElasticSolid.md
     - documentation/solid-models/kirchhoffPlateSolid.md
     - documentation/solid-models/linGeomTotalDispSolid.md
     - documentation/solid-models/nonLinGeomTotalLagTotalDispSolid.md
@@ -98,6 +97,7 @@ relative_links:
     - documentation/under-the-hood/stabilisation-models.md
     - tutorials/more-tutorials/fluid-mechanics/cylinderInChannel.md
     - tutorials/more-tutorials/fluid-mechanics/decayingTaylorGreenVortex.md
+    - tutorials/more-tutorials/fluid-mechanics/kovasznayFlow.md
     - tutorials/more-tutorials/fluid-solid-interaction/3dTube.md
     - tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.md
     - tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md
