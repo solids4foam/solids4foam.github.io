@@ -340,7 +340,7 @@ difference, rather than as a permanent setting.
 | Fluid-solid interaction: the interface motion is predicted at the start of each time step | `predictor no;` in the coupling coefficients |
 | `newMovingWallVelocity`, `elasticWallVelocity`: the normal gradient of the normal velocity comes from continuity | `continuityNormalGradient no;` on the patch |
 | `movingWallPressure`, `elasticWallPressure`: the viscous term is included | `viscousTerm no;` on the patch |
-| `elasticWallPressure`: the Robin coefficient is adapted during the run | `hsModel pWaveSpeed;` on the patch |
+| `elasticWallPressure` without `constantHs`: the Robin coefficient is adapted during the run | `hsModel pWaveSpeed;` on the patch |
 | `IQNILS` with `couplingReuse`: reused modes are filtered, and are not applied to the first iteration, after the solid is predicted | `relMinSignificant -1;` and `skipModesOnSolidPredictor no;` |
 | `RBFMeshMotionSolver`: the interpolation error is blended into the mesh near the moving and fixed patches | `errorBlending no;` in `RBFMeshMotionSolverCoeffs` |
 | `pimpleFluid`: `fvOptions` are now applied, where they were read but ignored | Remove them |
