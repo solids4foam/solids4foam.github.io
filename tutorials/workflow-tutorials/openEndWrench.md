@@ -20,12 +20,13 @@ Prepared by: Ivan Batistić and Philip Cardiff
 
 Prerequisites for this tutorial are:
 
-- `solids4foam-v2.4`
-- `openfoam2312`
-- `ParaView-5.13.2`
+- `solids4foam`
+- `OpenFOAM` (OpenFOAM.com), including `cfMesh`
+- `ParaView`
 
-It is possible to follow the tutorial steps with other `OpenFOAM` and
-`ParaView` versions, but be aware of possible minor differences.
+The terminal output shown on this page is from `OpenFOAM-v2512`. The mesh and the
+number of iterations can differ slightly with other versions, compilers and
+numbers of cores.
 
 ## Step 1. Preparing Case Geometry
 
@@ -263,7 +264,7 @@ objectRefinements
     box
     {
         type box;
-        cellSize 0.004;
+        cellSize 0.005;
         centre (3.55 -0.06 -0.006);
         lengthX 1.8;
         lengthY 0.05;
@@ -271,6 +272,11 @@ objectRefinements
     }
 }
 ```
+
+`cfMesh` halves `maxCellSize` until the cell size is smaller than the requested
+`cellSize`, so the cells in the box have a size of 0.004. Setting `cellSize` to
+exactly 0.004 gives one more level of refinement, i.e. a cell size of 0.002, and a
+mesh of 2.6 million cells.
 
 Afterwards, we will run the mesher again,
 
@@ -291,25 +297,25 @@ checkMesh
 ```
 
 From the output of `checkMesh`, we can see that the mesh passed the
-test and is OK for use:
+test and is OK for use. It has 472001 cells:
 
 ```plaintext
 Checking geometry...
-    Overall domain bounding box (-0.693371 -0.137758 -0.832674)
-     (5.8863 1.987e-08 0.784286)
+    Overall domain bounding box (-0.674154 -0.147272 -0.832762)
+     (5.88632 1.03604e-06 0.784228)
     Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
     Mesh has 3 solution (non-empty) directions (1 1 1)
-    Boundary openness (-1.9122e-18 3.4032e-14 -2.15079e-15) OK.
-    Max cell openness = 3.39452e-16 OK.
-    Max aspect ratio = 7.41112 OK.
-    Minimum face area = 1.49903e-06. Maximum face area = 0.000593324.
+    Boundary openness (2.38863e-17 3.57058e-14 5.48514e-16) OK.
+    Max cell openness = 3.27716e-16 OK.
+    Max aspect ratio = 6.94177 OK.
+    Minimum face area = 1.51877e-06. Maximum face area = 0.000420281.
      Face area magnitudes OK.
-    Min volume = 5.80657e-09. Max volume = 4.96332e-06.  Total volume = 0.45235.
+    Min volume = 6.14026e-09. Max volume = 5.02369e-06.  Total volume = 0.464279.
      Cell volumes OK.
-    Mesh non-orthogonality Max: 52.4483 average: 4.18888
+    Mesh non-orthogonality Max: 49.0527 average: 3.78237
     Non-orthogonality check OK.
     Face pyramids OK.
-    Max skewness = 1.85112 OK.
+    Max skewness = 1.85809 OK.
     Coupled point location match (average 0) OK.
 
 Mesh OK.
@@ -333,10 +339,10 @@ the boundary conditions in the `0` directory.
 ```plaintext
 Checking patch topology for multiply connected surfaces...
                    Patch    Faces   Points  Surface topology
-            wrench-fixed      659      747  ok (non-closed singly connected)
-             wrench-free    70733    71725  ok (non-closed singly connected)
-             wrench-load      478      600  ok (non-closed singly connected)
-              wrench-sym    17603    18003  ok (non-closed singly connected)
+            wrench-fixed      769      870  ok (non-closed singly connected)
+             wrench-free    73468    74455  ok (non-closed singly connected)
+             wrench-load      597      720  ok (non-closed singly connected)
+              wrench-sym    18734    19132  ok (non-closed singly connected)
 ```
 
 The same patch names are written in the `constant/polyMesh/boundary` file,
@@ -348,29 +354,29 @@ which, in our case, looks like this:
 wrench-fixed
 {
     type wall;
-    nFaces 659;
-    startFace 1512428;
+    nFaces 769;
+    startFace 1391252;
 }
 
 wrench-free
 {
     type wall;
-    nFaces 70733;
-    startFace 1513087;
+    nFaces 73468;
+    startFace 1392021;
 }
 
 wrench-load
 {
     type wall;
-    nFaces 478;
-    startFace 1583820;
+    nFaces 597;
+    startFace 1465489;
 }
 
 wrench-sym
 {
     type wall;
-    nFaces 17603;
-    startFace 1584298;
+    nFaces 18734;
+    startFace 1466086;
 }
 
 )
@@ -387,29 +393,29 @@ conditions are applied.
 wrench-fixed
 {
     type patch;
-    nFaces 659;
-    startFace 1512428;
+    nFaces 769;
+    startFace 1391252;
 }
 
 wrench-free
 {
     type patch;
-    nFaces 70733;
-    startFace 1513087;
+    nFaces 73468;
+    startFace 1392021;
 }
 
 wrench-load
 {
     type patch;
-    nFaces 478;
-    startFace 1583820;
+    nFaces 597;
+    startFace 1465489;
 }
 
 wrench-sym
 {
     type symmetry;
-    nFaces 17603;
-    startFace 1584298;
+    nFaces 18734;
+    startFace 1466086;
 }
 
 )
@@ -457,7 +463,7 @@ solidModel     linearGeometryTotalDisplacement;
 "linearGeometryTotalDisplacementCoeffs"
 {
     // Maximum number of momentum correctors
-    nCorrectors     5000;
+    nCorrectors     10000;
 
     // Relative tolerance for the momentum equation residual
     rTol            1e-06;
@@ -540,8 +546,8 @@ In the `system/controlDict`, `endTime` and `deltaT` should both be 1, as we are
  `libs` entry, which loads a library that is specific to the `plateHole` case,
  should be removed. The `forceDisp1`
  and `plateHoleAnalyticalSolution1` entries in `functions` should be removed, and
- for `pointDisp`, we can set the value to `(0.0055 0 0)` to monitor the wrench
- end deflection.
+ for `pointDisp`, we can set the value to `(0.0055 0 0)` to monitor the
+ displacement at this point.
 
 ## Step 4. Running the Case
 
@@ -580,8 +586,11 @@ command for live monitoring of the solver log file:
 tail -f log.solids4Foam
 ```
 
-Now the solver is running and will take some time (~4 hours) as the mesh
-size is notable. In the meantime, we can check how the case is decomposed,
+Now the solver is running and will take some time as the mesh size is
+notable: with `OpenFOAM-v2512` on 4 cores of an Apple desktop computer, the
+case converged after 4964 outer correctors and took about 2.7 hours. As this is
+close to 5000, `nCorrectors` is set to 10000 above to leave a margin. The run time
+depends on the machine. In the meantime, we can check how the case is decomposed,
 i.e., which processors are solving which parts of the domain,
 by transforming each processor domain into a `vtk`
 file using the following commands:
@@ -615,6 +624,9 @@ scaled displacement field, which can be achieved using the *Warp By Vector*
 filter, where the `D` displacement field is selected as the *Vector,* and a
 *Scale Factor* of 1 shows the true deformation. In this case, using a
 *Scale Factor* of 100 allows the deformation to be seen.
+
+The end of the log file reports the maximum von Mises stress, which is 53.5 MPa
+in this run; the largest displacement magnitude is 0.102 mm.
 
 ![Case geometry and mesh](images/openEndWrench-results.png)
 

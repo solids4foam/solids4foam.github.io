@@ -19,12 +19,13 @@ Prepared by: Ivan Batistić and Philip Cardiff
 
 Prerequisites for this tutorial are:
 
-- `solids4foam-v2.4`
-- `openfoam2312`
-- `ParaView-5.13.2`
+- `solids4foam`
+- `OpenFOAM` (OpenFOAM.com), including `cfMesh`
+- `ParaView`
 
-It is possible to follow the tutorial steps with other `OpenFOAM` and
-`ParaView` versions, but be aware of possible minor differences.
+The terminal output shown on this page is from `OpenFOAM-v2512`. The mesh and the
+number of iterations can differ slightly with other versions, compilers and
+numbers of cores.
 
 ## Problem description
 
@@ -159,7 +160,7 @@ Next, let us check the geometry file. The `surfaceCheck` utility provides
 
 ```bash
 surfaceCheck brakeLever.stl
-rm -rf *.obj
+rm -rf *.obj *.vtp
 ```
 
 ```plaintext
@@ -253,26 +254,26 @@ checkMesh
 ```
 
 From the output of `checkMesh`, we can see that the mesh passed the
- test and is OK for use:
+ test and is OK for use. It has 31316 cells:
 
 ```plaintext
 ...
 Checking geometry...
-        Overall domain bounding box (-0.0303905 -0.0243743 -0.00450006)
-        (0.0203966 0.16956 0.00450007)
+        Overall domain bounding box (-0.0303903 -0.0243743 -0.00450006)
+        (0.0203966 0.16956 0.00450006)
         Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
         Mesh has 3 solution (non-empty) directions (1 1 1)
-        Boundary openness (6.16467e-16 -3.41217e-17 1.354e-16) OK.
-        Max cell openness = 3.17123e-16 OK.
-        Max aspect ratio = 8.35448 OK.
-        Minimum face area = 2.98537e-08. Maximum face area = 1.96001e-06.
+        Boundary openness (5.67493e-17 4.2593e-17 -3.28188e-16) OK.
+        Max cell openness = 3.22106e-16 OK.
+        Max aspect ratio = 8.21087 OK.
+        Minimum face area = 2.59843e-08. Maximum face area = 1.95888e-06.
         Face area magnitudes OK.
-        Min volume = 4.77543e-12. Max volume = 1.29557e-09.
+        Min volume = 4.16993e-12. Max volume = 1.271e-09.
         Total volume = 2.41888e-05. Cell volumes OK.
-        Mesh non-orthogonality Max: 52.2587 average: 9.14128
+        Mesh non-orthogonality Max: 52.1418 average: 9.04964
         Non-orthogonality check OK.
         Face pyramids OK.
-        Max skewness = 1.21589 OK.
+        Max skewness = 1.15687 OK.
         Coupled point location match (average 0) OK.
 Mesh OK.
 ```
@@ -579,12 +580,18 @@ tail -f log.solids4Foam
 ```plaintext
 Evolving solid solver using an implicit segregated approach
 Solving the momentum equation for D
-Initial Residual Norm = ...
-Initial Solution Norm = ...
+Initial Residual Norm = 1.73205
+Initial Solution Norm = 3.23128e-05
  Iteration       Residual Norm           Step Norm
-       100                 ...                 ...
-       200                 ...                 ...
+       100           0.0176685         1.10743e-05
+       200          0.00810137         9.38561e-06
+       300          0.00511655         8.19379e-06
 ...
+     10900         1.81303e-05         1.20864e-07
+     11000          1.7551e-05         1.17081e-07
+     11029: Converged - Relative residual tolerance met.
+Max epsilonEq = 0.000182718
+Max sigmaEq (von Mises stress) = 1.44251e+07
 ```
 
 Every `infoFrequency` outer correctors, the solver prints:
@@ -604,7 +611,21 @@ The outer correctors stop when the residual norm falls below `rTol` times the
 This case is dominated by bending, which presents a challenge for segregated
  solvers due to the strong coupling between displacement components. As a result,
  a higher number of outer correctors (`nCorrectors`) is required to reach
- convergence.
+ convergence. Here, 11029 outer correctors were needed, which took about 7 minutes
+ on 6 cores of an Apple desktop computer; the run time depends on the machine.
+
+The `pointDisp` function writes the displacement of the monitored point to
+ `postProcessing/0/solidPointDisplacement_pointDisp.dat`. Its magnitude is
+ 0.265 mm in this run.
+
+```note
+As convergence is slow, the solution still changes after the residual has fallen
+ by five orders of magnitude. With `rTol` set to `1e-07` and `nCorrectors` to
+ `40000`, the case needs about 26500 outer correctors, and the displacement of the
+ monitored point increases by 3% to 0.273 mm, while the maximum von Mises stress
+ increases by 1% to 14.6 MPa. Use a tighter tolerance when accurate values are
+ needed.
+```
 
 While the solver is running, you can inspect how the domain was decomposed by
  visualising the `cellDist` field in ParaView. The field is generated using
