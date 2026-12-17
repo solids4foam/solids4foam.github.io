@@ -52,7 +52,7 @@ open-source coupling library for partitioned multi-physics simulations.
 **Figure 1: `flexibleOversetCylinder` case mesh showing the fluid domain
 (yellow) and the solid domain (cyan)**
 
-The fluid domain consists of air (density = 1 kg/m3, viscosity = 1.48e-5 m2/s)
+The fluid domain consists of air (density = 1 kg/m3, viscosity = 1e-5 m2/s)
 entering the domain inlet at 10 m/s. The solid domain is an isotropic elastic
 ring (outer diameter = 1 m, inner diameter = 0.5 m) with a Young's modulus of
 0.2 MPa and a Poisson's ratio of 0.45; this broadly corresponds to soft rubber.

@@ -6,9 +6,9 @@ sort: 2
 
 ## Overview
 
-The solids4foam tutorials are organised into fluids, solids and fluid-solid
-interaction cases, where physical phenomena further categorise the solid
-tutorials:
+The solids4foam tutorials are organised into fluids, solids, fluid-solid
+interaction and thermo-fluid-solid interaction cases, where physical phenomena
+further categorise the solid tutorials:
 
 ```bash
 tutorials
@@ -17,15 +17,18 @@ tutorials
 │   └── …
 ├── fluids
 │   └── …
-└── solids
-    ├── elastoplasticity
-    ├── fracture
-    ├── hyperelasticity
-    ├── linearElasticity
-    ├── multiMaterial
-    ├── poroelasticity
-    ├── thermoelasticity
-    └── viscoelasticity
+├── solids
+│   ├── beamsPlatesShells
+│   ├── elastoplasticity
+│   ├── fracture
+│   ├── hyperelasticity
+│   ├── linearElasticity
+│   ├── multiMaterial
+│   ├── poroelasticity
+│   ├── thermoelasticity
+│   └── viscoelasticity
+└── thermoFluidSolidInteraction
+    └── …
 ```
 
 All solids4foam cases require a `physicsProperties` dictionary in the `constant`
@@ -69,18 +72,17 @@ given tutorial case, navigate to its directory and execute the `Allrun` script;
 for example, this can be done for the `hotSphere` tutorial with
 
 ```bash
-> cd $FOAM_RUN/../solids4foam/tutorials/solids/thermoelasticity/hotSphere
+> cd $FOAM_RUN/tutorials/solids/thermoelasticity/hotSphere
 > ./Allrun
 ```
-
-where we have assumed that solids4foam was downloaded to `$FOAM_RUN/..`.
 
 The tutorial results can be visualised in ParaView using one of the following
 commands:
 
 ```bash
 > paraFoam
-> paraFoam -nativeReader
+> paraFoam -builtin        # OpenFOAM.com and OpenFOAM.org
+> paraFoam -nativeReader   # foam-extend
 > touch case.foam && paraview case.foam
 ```
 
@@ -88,15 +90,19 @@ commands:
 
 If you are using the solids4foam docker image, it is not convenient to directly
 open ParaView from within the image, so a workaround is to copy the tutorials to
-the shared directory in the docker container `/shared`:
+the shared directory in the docker container `/shared`; for example, in the
+OpenFOAM.com images:
 
 ```bash
 > cd /shared
-> cp -r $FOAM_RUN/../solids4foam/tutorials .
+> cp -r /usr/lib/solids4foam/tutorials .
 ```
 
+The location of solids4foam in the other images is given in the
+[Docker installation guide](../installation/installWithDocker.md#using-solids4foam-within-the-container).
+
 This `/shared` directory points directly to the `$HOME` directory on your
-physical computer (or where ever you mounted it). You can now open a second
+physical computer (or wherever you mounted it). You can now open a second
 terminal (on your physical computer, NOT in the docker container) and use
 ParaView installed on your _physical computer_ to view the cases in your `$HOME`
 directory.
@@ -108,7 +114,7 @@ created in the docker container:
 
 ```bash
 > cd /shared
-> cp -r $FOAM_RUN/../solids4foam/tutorials .
+> cp -r /usr/lib/solids4foam/tutorials .
 > cd tutorials/solids/thermoelasticity/hotSphere
 > ./Allrun
 ```
@@ -119,7 +125,7 @@ created in the docker container:
 > cd ~/tutorials/solids/thermoelasticity/hotSphere
 > touch case.foam && paraview case.foam
 > # or paraFoam
-> # or paraFoam -nativeReader
+> # or paraFoam -builtin
 ```
 
 ---

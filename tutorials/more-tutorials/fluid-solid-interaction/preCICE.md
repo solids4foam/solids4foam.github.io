@@ -28,9 +28,10 @@ whose `solid-solids4foam` participant is the reference solids4foam
 configuration, and see the full
 [list of preCICE tutorials](https://precice.org/tutorials.html).
 
-These cases are run against the solids4foam development branch in solids4foam's
-own continuous integration, as well as by the preCICE system tests, so they
-track both projects.
+The `perpendicular-flap` case is run by the preCICE system tests with a released
+version of solids4foam. It is also run with the solids4foam source by
+`tests/precice`, which is part of solids4foam's continuous integration for pull
+requests to the `master` branch, and for other pull requests on request.
 
 ---
 

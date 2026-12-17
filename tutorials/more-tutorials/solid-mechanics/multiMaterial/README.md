@@ -6,9 +6,9 @@ sort: 4
 
 ## Overview
 
-The tutorials described in this section are located in
-`tutorials/solid/multiMaterial` directory. These tutorials demonstrate how to
-use multiple materials in a `solids4foam` analysis. Mulitple materials can be
+The tutorials described in this section are located in the
+`tutorials/solids/multiMaterial` directory. These tutorials demonstrate how to
+use multiple materials in a `solids4foam` analysis. Multiple materials can be
 defined in `constant/mechanicalProperties` as, for example,
 
 ```c++
@@ -29,8 +29,20 @@ defined in `constant/mechanicalProperties` as, for example,
 ```
 
 where the `solids4Foam` solver expects to find a `cellZone` defined in the mesh
-for each material. It is assumed that the `cellZones` have the same names as the
-materials, e.g. `steel`, `rubber`.
+for each material, with the same name as the material, e.g. `steel`, `rubber`.
+Every cell must be in exactly one of these `cellZones`. The cell-centred solid
+models also need a displacement gradient scheme that keeps the stencil of each
+cell within its own material, which is set in `system/fvSchemes`:
+
+```c++
+gradSchemes
+{
+    grad(D)         leastSquaresS4f;    // grad(DD) for incremental models
+}
+```
+
+See [material models](../../../../documentation/material-models/README.md#multi-material-cases)
+for further details.
 
 ---
 

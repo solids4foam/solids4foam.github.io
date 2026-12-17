@@ -7,7 +7,7 @@ sort: 2
 ## Overview
 
 The tutorials described in this section are located in the
-`tutorials/solid/elastoplasticity` directory.
+`tutorials/solids/elastoplasticity` directory.
 
 ---
 

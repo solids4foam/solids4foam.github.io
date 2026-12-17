@@ -6,8 +6,8 @@ sort: 5
 
 ## Overview
 
-The tutorials described in this section are located in
-`tutorials/solid/thermoelasticity` directory.
+The tutorials described in this section are located in the
+`tutorials/solids/thermoelasticity` directory.
 
 ---
 
