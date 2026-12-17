@@ -4,6 +4,10 @@ sort: 3
 
 # Release notes
 
+The changes in v2.4 and later versions are described in the
+[changelog](https://github.com/solids4foam/solids4foam/blob/master/CHANGELOG.md).
+The notes for versions up to v2.3 are given below.
+
 ---
 
 ## What's new in solids4foam-v2.3?

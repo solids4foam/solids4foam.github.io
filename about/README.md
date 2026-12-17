@@ -30,7 +30,7 @@ sort: 6
 <!-- markdown-link-check-disable -->
 
 The finite volume solid mechanics procedures implemented in solids4foam can
-trace their routes to
+trace their roots to
 [Demirdzic, Martinovic and Ivankovic (1988)](https://tinyurl.com/demirdzic1988)
 and the subsequent developments of Demirdzic and co-workers. See the recent
 review article by
@@ -41,10 +41,10 @@ The seminal
 [Weller et al. (1998)](https://aip.scitation.org/doi/abs/10.1063/1.168744)
 FOAM/OpenFOAM paper demonstrated a simple small-strain linear elasticity solid
 mechanics solver, closely based on the methods of Demirdzic and co-workers. The
-commercial predecssor of OpenFOAM, called FOAM, presented a _solid mechanics_
+commercial predecessor of OpenFOAM, called FOAM, presented a _solid mechanics_
 section on the
 [Nabla Ltd website](https://web.archive.org/web/20041217102538/http://www.nabla.co.uk/main/solids.html#solids)
-(courtesy of the way back machine).
+(courtesy of the Wayback Machine).
 
 solids4foam builds on and generalises the
 [Extend Bazaar FSI toolbox](https://tinyurl.com/extendBazaar) and the

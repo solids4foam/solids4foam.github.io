@@ -6,11 +6,11 @@ sort: 0
 
 If you use solids4foam for a publication, please cite the following references:
 
-> P. Cardiff, I. Batistić Ž. Tuković: solids4foam: A toolbox for performing
+> P. Cardiff, I. Batistić, Ž. Tuković: solids4foam: A toolbox for performing
 > solid mechanics and fluid-solid interaction simulations in OpenFOAM. Journal
 > of Open Source Software. 2025, 10(108), 7407, 10.21105/joss.07407.
 >
-> P. Cardiff, A Karac, P. De Jaeger, H. Jasak, J. Nagy, A. Ivanković, Ž.
+> P. Cardiff, A. Karač, P. De Jaeger, H. Jasak, J. Nagy, A. Ivanković, Ž.
 > Tuković: An open-source finite volume toolbox for solid mechanics and
 > fluid-solid interaction simulations. 2018, 10.48550/arXiv.1808.10736.
 >
@@ -22,7 +22,7 @@ The corresponding BibTeX entries are
 
 ```bibtex
 @article{Cardiff2025,
-    author =     {P. Cardiff and I. Batisti$\'{c}$ and $\v{Z}$ Tukovi$\'{c}$},
+    author =     {P. Cardiff and I. Batisti\'{c} and \v{Z}. Tukovi\'{c}},
     title =      {solids4foam: A toolbox for performing solid mechanics and
                  fluid-solid interaction simulations in OpenFOAM},
     journal =    {Journal of Open Source Software},
@@ -36,7 +36,7 @@ The corresponding BibTeX entries are
 }
 
 @article{Cardiff2018,
-  author =       {P. Cardiff and A. Karac and P. De Jaeger and H. Jasak and J.
+  author =       {P. Cardiff and A. Kara\v{c} and P. De Jaeger and H. Jasak and J.
                  Nagy and A. Ivankovi\'{c} and \v{Z}. Tukovi\'{c}},
   title =        {An open-source finite volume toolbox for solid mechanics and
                  fluid-solid interaction simulations},
