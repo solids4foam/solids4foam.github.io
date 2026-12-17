@@ -97,6 +97,7 @@ relative_links:
     - documentation/under-the-hood/stabilisation-models.md
     - tutorials/more-tutorials/fluid-mechanics/cylinderInChannel.md
     - tutorials/more-tutorials/fluid-mechanics/decayingTaylorGreenVortex.md
+    - tutorials/more-tutorials/fluid-mechanics/kovasznayFlow.md
     - tutorials/more-tutorials/fluid-solid-interaction/3dTube.md
     - tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.md
     - tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md
