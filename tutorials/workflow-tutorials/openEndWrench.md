@@ -20,7 +20,7 @@ Prepared by: Ivan Batistić and Philip Cardiff
 
 Prerequisites for this tutorial are:
 
-- `solids4foam-v2.2`
+- `solids4foam-v2.4`
 - `openfoam2312`
 - `ParaView-5.13.2`
 
@@ -90,7 +90,7 @@ variable to point to the `solids4foam` folder. Since this location is
 user-dependent, this will ensure that the subsequent commands are
 applicable to all users. You can add the `SOLIDS4FOAM_DIR` variable to your
 `.bashrc` file with the following command, where you should replace
-`<PATH_TO_SOLIDS4FOAM>` with the location of location of the solids4foam
+`<PATH_TO_SOLIDS4FOAM>` with the location of the solids4foam
 directory on your system.
 
 ```bash
@@ -110,6 +110,11 @@ cd modules
 git submodule update --init cfmesh
 cd cfmesh
 ./Allwmake
+```
+
+```note
+In recent OpenFOAM.com versions, e.g. OpenFOAM-v2412 and OpenFOAM-v2512, the
+ sub-module is located in the `plugins` directory instead of `modules`.
 ```
 
 Before proceeding to the meshing phase, we must populate the case directory
@@ -137,8 +142,8 @@ find . -name meshDict
 which will result in the following files:
 
 ```bash
-./tutorials/fluidSolidInteraction/microBeamInCrossFlow/system/fluid/meshDict
-./tutorials/fluidSolidInteraction/microBeamInCrossFlow/system/solid/meshDict
+./tutorials/fluidSolidInteraction/cerebralAneurysm/system/meshDict
+./tutorials/fluidSolidInteraction/pulmonaryArteries/system/meshDict
 ./tutorials/solids/linearElasticity/wobblyNewton/system/meshDict
 ./tutorials/solids/linearElasticity/punch/system/punch_bottom/meshDict
 ./tutorials/solids/linearElasticity/punch/system/punch_top/meshDict
@@ -149,8 +154,8 @@ should be located under the `system` folder (locate your terminal in
 `openEndWrench` directory):
 
 ```bash
-cp $SOLIDS4FOAM_DIR/tutorials/solids/linearElasticity/wobblyNewton/\
- system/meshDict system/
+cp $SOLIDS4FOAM_DIR/tutorials/solids/linearElasticity/wobblyNewton/system/meshDict \
+ system/
 ```
 
 If we open the `meshDict` file, we will see three entries.
@@ -164,7 +169,7 @@ boundaryCellSize 0.0025;
 ```
 
 The next step is to prepare the file to be meshed. Since we have divided
-our surface into three `stl` files, we need to combine them into one `stl`
+our surface into four `stl` files, we need to combine them into one `stl`
 file. Before combining, we must open each `stl` file and rename the beginning
 and end of the file to match the `stl` name. For example for the `wrench-free`
 file, we need to replace `OBJECT` in the first and the last
@@ -181,7 +186,7 @@ solid OBJECT
 endsolid OBJECT
 ```
 
-should looks like:
+should look like:
 
 ```plaintext
 solid wrench-free
@@ -211,7 +216,7 @@ cat *.stl > wrench.stl
 ```
 
 `cfMesh` prefers the `fms` format over the `stl` format, so we will
-convert `stl` to`fms` using the following command:
+convert `stl` to `fms` using the following command:
 
 ```bash
 surfaceToFMS wrench.stl
@@ -323,7 +328,7 @@ scaleMesh 0.0254
 
 Additionally, the `checkMesh` output shows that the boundary patches correspond
 to the names of the `stl` files, and we can use these patch names to set up
-the boundary conditions in the `0` directory."
+the boundary conditions in the `0` directory.
 
 ```plaintext
 Checking patch topology for multiply connected surfaces...
@@ -438,7 +443,7 @@ mechanical
 
 In the `constant/solidProperties` file, we choose the solver type,
 solution tolerances, and the maximum number of iterations per time step
-(`nCorrectors`). More information regarding entries in`solidProperties`
+(`nCorrectors`). More information regarding entries in `solidProperties`
 can be found in the [`hotSphere`](https://www.solids4foam.com/tutorials/tutorial1.html)
 tutorial case. The chosen solver is the same as in `plateHole` tutorial;
 `linearGeometryTotalDisplacement`, which is a segregated solver for small
@@ -454,24 +459,21 @@ solidModel     linearGeometryTotalDisplacement;
     // Maximum number of momentum correctors
     nCorrectors     5000;
 
-    // Solution tolerance for displacement
-    solutionTolerance 1e-06;
-
-    // Alternative solution tolerance for displacement
-    alternativeTolerance 1e-06;
-
-    // Material law solution tolerance
-    materialTolerance 1e-05;
+    // Relative tolerance for the momentum equation residual
+    rTol            1e-06;
 
     // Write frequency for the residuals
     infoFrequency   100;
 }
 ```
 
-The remaining files, `physicalProperties`, `dynamicMeshDict`, and `g` in
+If `nCorrectors` is reached before the momentum equation has converged, the run
+stops with an error.
+
+The remaining files, `physicsProperties`, `dynamicMeshDict`, and `g` in
 the `constant` directory, can remain unchanged. For this type of solid
 simulation, only the `g` file should be modified if we want to include
-gravitational effects
+gravitational effects.
 
 Next, in the `0/D` file, we need to set up boundary and initial conditions.
 For the initial conditions, we can assume zero displacement in all cells,
@@ -533,18 +535,18 @@ relaxationFactors
 }
 ```
 
-In the `system/controlDict`, we need to set `endTime` to 1, as we are solving a
- static simulation with one load increment and no time marching. The `forceDisp1`
+In the `system/controlDict`, `endTime` and `deltaT` should both be 1, as we are
+ solving a static simulation with one load increment and no time marching. The
+ `libs` entry, which loads a library that is specific to the `plateHole` case,
+ should be removed. The `forceDisp1`
  and `plateHoleAnalyticalSolution1` entries in `functions` should be removed, and
  for `pointDisp`, we can set the value to `(0.0055 0 0)` to monitor the wrench
  end deflection.
 
 ## Step 4. Running the Case
 
-To run the case, we can use the existing `Allrun` script; however,
-we need to modify it by removing the line that generates
-the mesh using `blockMesh`.  To run the case in parallel
-the `Allrun` script should look like this:
+To run the case in parallel, replace the contents of the `Allrun` script copied
+from the `plateHole` case with the following:
 
 ```bash
 #!/bin/bash
@@ -592,7 +594,7 @@ foamToVTK -case processor3
 ```
 
 The generated `vtk` files can be opened in ParaView by choosing
-_File > Open* and selecting the file `_processor_0_procNumber.vtk`
+*File > Open* and selecting the file `_processor_0_procNumber.vtk`
 file located in the processor directory.
 
 The decomposition for this case is shown in the figure below.
