@@ -9,8 +9,8 @@ sort: 4
 This guide lists what to change in a v2.4 case, and in your own code, to use it
 with v3.0. Most cases need only the first three steps:
 
-1. delete `solutionTolerance`, `alternativeTolerance` and `materialTolerance`
-   from `solidProperties`
+1. delete or rename `solutionTolerance` and `alternativeTolerance` in
+   `solidProperties`
    ([Solid model tolerances](#solid-model-tolerances));
 2. check each law of `mechanicalProperties` in the
    [table of material laws](#material-laws);
@@ -57,7 +57,17 @@ solutionTolerance and alternativeTolerance are no longer used by
 nonLinearGeometryUpdatedLagrangian. Remove them.
 ```
 
-Before:
+What replaces them depends on the solid model:
+
+| Solid model | What to do |
+| --- | --- |
+| `linearGeometryTotalDisplacement`, `nonLinearGeometryTotalLagrangianTotalDisplacement` | Delete them: v2.4 already ignored them |
+| `nonLinearGeometryUpdatedLagrangian` | Rename `solutionTolerance` to `aTol` and `alternativeTolerance` to `sTol` |
+| `thermalLinearGeometry`, `thermalSolid`, `poroLinearGeometry`, `kirchhoffPlate` | Rename `solutionTolerance` to `rTol`, and delete the others |
+| `coupledPressureDisplacementSolid` | Rename `solutionTolerance` to `sTol`, the only tolerance it reads (default `1e-6`), and delete the others |
+| Any model with `solutionAlgorithm PETScSNES` | Delete them: the tolerances are the PETSc options, such as `snes_rtol` and `snes_atol` |
+
+For example, before:
 
 ```c++
 nonLinearGeometryUpdatedLagrangianCoeffs
@@ -75,19 +85,18 @@ After:
 nonLinearGeometryUpdatedLagrangianCoeffs
 {
     nCorrectors          1000;
-    rTol                 1e-06;
+    aTol                 1e-06;
+    sTol                 1e-07;
 }
 ```
 
-- `linearGeometryTotalDisplacement` and
-  `nonLinearGeometryTotalLagrangianTotalDisplacement` already ignored the old
-  entries in v2.4, so for them it is enough to delete the entries.
-- With `solutionAlgorithm PETScSNES`, the tolerances are the PETSc options, such
-  as `snes_rtol` and `snes_atol`.
-- `coupledPressureDisplacementSolid` reads only `sTol`, with default `1e-6`,
-  which takes the value of `solutionTolerance`.
-- The old tolerances were not defined in the same way as `rTol`, so check that
-  the results are converged.
+- For `nonLinearGeometryUpdatedLagrangian`, do not copy the values that the
+  error message suggests: they are the defaults, which are much stricter than
+  the v2.4 tolerances, and plastic cases may not reach them.
+- Old names inside a pattern, such as `"solutionTolerance|sTol"`, also stop the
+  run. Keep only the new name.
+- The new tolerances are not defined in the same way as the old ones, so check
+  that the results are converged.
 - `materialTolerance` is ignored, with a note in the log.
 - `residualFile` is ignored and `residual.dat` is no longer written. Scripts
   that read the `Corr, res, relRes, matRes, iters` output need changing.
@@ -97,7 +106,14 @@ nonLinearGeometryUpdatedLagrangianCoeffs
 `thermalSolid`, `thermalLinearGeometry`, `poroLinearGeometry` and
 `kirchhoffPlate`. In v2.4 these printed a warning and went on to the next time
 step. Increase `nCorrectors`, loosen the tolerances, or set `stopOnError no;`
-for the v2.4 behaviour.
+for the v2.4 behaviour. Several of the v2.4 plasticity and poroelasticity
+tutorials need `stopOnError no;`.
+
+If a `nonLinearGeometryUpdatedLagrangian` case still fails, and its `fvSchemes`
+uses `pointCellsLeastSquares`, change it to `leastSquaresS4f`, as the v3.0
+tutorials do: `solids/elastoplasticity/impactBar` runs only with this change.
+It also changes the results on a coarse mesh: the tip displacement of
+`solids/elastoplasticity/cooksMembrane` falls by 11 %.
 
 ## `mechanicalProperties`
 
@@ -168,7 +184,8 @@ bulkModulus     bulkModulus [1 -1 -2 0 0 0 0] 44.23e6;
 
 The plasticity laws write fewer fields: check that the fields your
 post-processing reads are still there. `linearElasticMohrCoulombPlastic`, for
-example, no longer writes `epsilonP` and `epsilonPEq`.
+example, no longer writes `epsilonP` and `epsilonPEq`. In the log,
+`cells are actively yielding` is now `Number of yielding integration points`.
 
 ### Nearly incompressible materials
 
@@ -257,7 +274,16 @@ In the case:
 2. in `fvSchemes`, rename `ddt(p)` and `laplacian(p)` to `ddt(porePressure)` and
    `laplacian(porePressure)`;
 3. in `fvSolution`, rename the `p` solver and the `p` entries of
-   `relaxationFactors`, both `fields` and `equations`.
+   `relaxationFactors`, both `fields` and `equations`;
+4. rename `p` anywhere else it is used, such as in function objects and in the
+   files that `timeVaryingMappedFixedValue` reads from `constant/boundaryData`.
+
+Otherwise, the run stops with:
+
+```text
+Mechanical constitutive law 'poroMechanicalLaw' reads the coupling input
+'porePressure', which is neither registered nor present as a field
+```
 
 ## Fluid-solid interaction
 
@@ -273,9 +299,11 @@ without an error.
 FSI coupling did not converge after 30 outer corrections.
 ```
 
-Increase `nOuterCorr`, or set an `outerCorrTolerance` the case can reach. For
-debugging, `allowUnconvergedCoupling yes;` in the coupling coefficients of
-`fsiProperties` restores the v2.4 behaviour.
+The residuals in the log show what to do. If they are still falling, increase
+`nOuterCorr`. If they have stalled just above the tolerance, increase
+`outerCorrTolerance`: the v2.4 tutorial `flexibleDamBreak` stalls at `6e-6`, and
+runs with `1e-5`. For debugging, `allowUnconvergedCoupling yes;` in the coupling
+coefficients of `fsiProperties` restores the v2.4 behaviour.
 
 **Interface velocity.** The fluid velocity on a coupled interface patch can no
 longer be `fixedValue` or `noSlip`, except with `oneWayCoupling`:
@@ -317,7 +345,7 @@ difference, rather than as a permanent setting.
 | `RBFMeshMotionSolver`: the interpolation error is blended into the mesh near the moving and fixed patches | `errorBlending no;` in `RBFMeshMotionSolverCoeffs` |
 | `pimpleFluid`: `fvOptions` are now applied, where they were read but ignored | Remove them |
 | `thermoMechanicalLaw` in plane stress: the thermal stress is corrected; it was too large by a factor `(1 + 2*nu)/(1 + nu)` | None |
-| `anisotropicBiotElastic` in 3-D: all nine elastic constants are used | None |
+| `anisotropicBiotElastic` on a 3-D mesh, even one cell thick: all nine elastic constants are used. The largest strain in the `rodAndSeabed` tutorial is about 20 times larger | None |
 | `OgdenElastic`: the stress is corrected for large rotations | None |
 | Several boundary conditions now include the non-orthogonal correction, such as `newMovingWallVelocity`, `fixedTemperature`, `normalDisplacement` and `solidSymmetry` | None |
 
@@ -377,7 +405,9 @@ Code that derives from or calls solids4foam classes needs these changes:
 | v2.4 | v3.0 |
 | --- | --- |
 | A law derived from `mechanicalLaw` | Derive from `mechanicalConstitutiveLaw` (see below) |
-| `solidModel::mechanical()` | `mechanicalManager()` |
+| `#include "mechanicalModel.H"` | Remove it |
+| `solidModel::mechanical()` | `mechanicalManager()`, but only in a class derived from `solidModel`. Elsewhere, such as in a boundary condition, use `solidModel::shearModulus()`, or read `mechanicalProperties` |
+| `solidModel::displacementMLS()` | `displacementLeastSquares()` |
 | `solidModel::converged()`, `solutionTol()`, `alternativeTol()`, `materialTol()`, `maxIterReached()` | `checkConvergence`, in `checkConvergence.H` |
 | `solidModel::newDeltaT()` | Removed |
 | `fluidSolidInterface::updateMovingWallPressureAcceleration()` | Removed: `movingWallPressure` takes the acceleration from `newMovingWallVelocity` |
