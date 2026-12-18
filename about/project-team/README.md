@@ -8,13 +8,31 @@ solids4foam is primarily developed by researchers at University College Dublin
 and the University of Zagreb with contributions from researchers across the
 OpenFOAM community.
 
-## Principal Developers
+## Core developers
 
 - Philip Cardiff
 - Ivan Batistić
 - Željko Tuković
 
-## Contributors
+## Contributing developers to v3.0
+
+These people contributed code, pull requests or reviews to solids4foam
+between the v2.4 and v3.0 releases:
+
+- Seevani Bali
+- Pablo Castrillo
+- Li Chen
+- Gerasimos Chourdakis
+- David Kelly
+- Moritz Kirschner
+- Conor Moore
+- Aaron Mullen-Hales
+- Simão Nieto de Castro
+- Sairam Pamulaparthi Venkata
+- Amirhossein Taran
+- Chanikya Valeti
+
+## All contributors
 
 The wider solids4foam community contributes through code, reviews, issue
 reports, testing, documentation, tutorials, and discussions; see also the
