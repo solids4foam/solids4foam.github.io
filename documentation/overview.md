@@ -47,8 +47,10 @@ specific to solids4foam.
 A **fluid-solid interface** owns one fluid model and one solid model and
 implements the coupling algorithm between them. The partitioned algorithms
 include `fixedRelaxation`, `Aitken`, `IQNILS`, `weakCoupling` and
-`oneWayCoupling`, while `NewtonQuasiMonolithic` solves the fluid and solid
-equations together in one nonlinear system using PETSc. Several of these are
+`oneWayCoupling`, while
+[`NewtonQuasiMonolithic`](fluid-solid-interfaces/quasi-monolithic-fsi.md)
+solves the fluid and solid equations together in one nonlinear system using
+PETSc. Several of these are
 compared in [tutorial 4](../tutorials/tutorial4.md).
 
 The constitutive behaviour of a solid is kept separate from the solid model

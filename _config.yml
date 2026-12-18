@@ -68,11 +68,11 @@ defaults:
   - scope:
       path: documentation/fluid-solid-interfaces/newtonQuasiMonolithicCouplingInterface.md
     values:
-      sort: 1
+      sort: 2
   - scope:
       path: documentation/fluid-solid-interfaces/RBFMeshMotionSolver.md
     values:
-      sort: 2
+      sort: 3
   - scope:
       path: documentation/solid-models/solidTraction.md
     values:
