@@ -316,16 +316,16 @@ decomposeParMonolithic -force
 The tutorials below have a quasi-monolithic variant. Run each from its
 directory, and run `./Allclean` before switching to another variant.
 
-| Tutorial                                                                                                                                  | Command                                       | Notes                                                                                               |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [`ringAddedMass`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/ringAddedMass)               | `./Allrun monolithic [parallel]`              | Verified against the exact added-mass solution; `parallel` uses `decomposeParMonolithic`            |
-| [`blobInTreacle`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/blobInTreacle)               | `./Allrun monolithic [parallel] [velocityLaplacian]` | `velocityLaplacian` moves the fluid mesh with the OpenFOAM motion solver                     |
-| [`cavityFlexibleBottom`](../../tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md)                                   | `./Allrun monolithic [parallel]`              |                                                                                                     |
-| [`collapsibleChannel`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/collapsibleChannel)     | `./Allrun monolithic`                         | Serial; non-conformal (AMI) interface, conservative traction transfer, finite-difference solid block |
-| [`TurekHron2006`](../../tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md)                                                 | `./Allrun monolithic [parallel]`              | FSI3 benchmark only; non-conformal (AMI) interface                                                  |
-| [`womersleyTube`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/womersleyTube)               | `./Allrun monolithic [parallel]`              | Compared with the exact Womersley solution                                                          |
-| [`3dTube`](../../tutorials/tutorial4.md)                                                                                                   | `./Allrun monolithic`                         | Serial; 3-D pressure wave in an elastic tube                                                        |
-| [`mokLidDrivenCavity`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/mokLidDrivenCavity)     | `./Allrun monolithic [highOrder] [parallel]` | The default on OpenFOAM.com, so plain `./Allrun` runs it; `highOrder` selects the high-order solid |
+| Tutorial | Command | Notes |
+| --- | --- | --- |
+| [`ringAddedMass`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/ringAddedMass) | `./Allrun monolithic [parallel]` | Verified against the exact added-mass solution; `parallel` uses `decomposeParMonolithic` |
+| [`blobInTreacle`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/blobInTreacle) | `./Allrun monolithic [parallel] [velocityLaplacian]` | `velocityLaplacian` moves the fluid mesh with the OpenFOAM motion solver |
+| [`cavityFlexibleBottom`](../../tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md) | `./Allrun monolithic [parallel]` | Small 2-D case |
+| [`collapsibleChannel`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/collapsibleChannel) | `./Allrun monolithic` | Serial; non-conformal (AMI) interface, conservative traction transfer, finite-difference solid block |
+| [`TurekHron2006`](../../tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md) | `./Allrun monolithic [parallel]` | FSI3 benchmark only; non-conformal (AMI) interface |
+| [`womersleyTube`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/womersleyTube) | `./Allrun monolithic [parallel]` | Compared with the exact Womersley solution |
+| [`3dTube`](../../tutorials/tutorial4.md) | `./Allrun monolithic` | Serial; 3-D pressure wave in an elastic tube |
+| [`mokLidDrivenCavity`](https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/mokLidDrivenCavity) | `./Allrun monolithic [highOrder] [parallel]` | The default on OpenFOAM.com, so plain `./Allrun` runs it; `highOrder` selects the high-order solid |
 
 The verification drivers, in each tutorial's `verification` directory, run
 their studies with the coupling: `./Allverify --monolithic` in `womersleyTube`,
