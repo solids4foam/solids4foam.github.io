@@ -265,8 +265,9 @@ cases faster are listed under
 
 A time step's Newton solve converges when each block of the residual, fluid
 momentum, fluid continuity and solid, is reduced by `snes_rtol` relative to its
-magnitude at the start of the step, or falls below a floor of `1e-7` times the
-largest magnitude of the block so far in the run. The test does not depend on
+magnitude at the start of the step (the larger of its norms at the first two
+Newton iterations), or falls below a floor of `1e-7` times the largest such
+magnitude of the block so far in the run. The test does not depend on
 the row scaling, and a block cannot be left unconverged because another
 dominates the norm. The tutorials set `snes_rtol "1e-6"`; the tolerances can
 also be set per block in the `UpU` options, for example:
@@ -339,6 +340,9 @@ their studies with the coupling: `./Allverify --monolithic` in `womersleyTube`,
 A run can be restarted from a written time, in serial or in parallel, and
 continues as the uninterrupted run would, provided that:
 
+- the velocity-based solid model sets `restart yes` in its coefficients from
+  the start of the run, so that the old-time displacements are written; a run
+  restarted without them stops with an error;
 - `deltaT` is not changed: the coupling stops if it differs from that of the
   run being continued;
 - each written time keeps its `uniform/blockConvergenceReferences` file, in the
