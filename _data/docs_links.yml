@@ -12,21 +12,63 @@ about/contributing/README.md:
   - from: 'CODE_OF_CONDUCT.md'
     page: '/about/contributing/code-of-conduct.html'
 
+documentation/applications/circulationFoam.md:
+  - from: '../../../src/circulationModels/README.md'
+    page: '/documentation/fluid-models/circulationModels.html'
+  - from: '../../../src/circulationModels/circulation0D'
+    page: '/documentation/fluid-models/circulation0D.html'
+  - from: '../../../src/circulationModels/circulation0D/README.md'
+    page: '/documentation/fluid-models/circulation0D.html'
+  - from: '../../../src/circulationModels/tools'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/src/circulationModels/tools'
+  - from: '../../../tutorials/fluids/circulationModels'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluids/circulationModels'
+  - from: '../../../tutorials/fluids/circulationModels/healthyHuman'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluids/circulationModels/healthyHuman'
+
 documentation/applications/README.md:
   - from: 'solvers/circulationFoam/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/applications/solvers/circulationFoam/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/applications/solvers/circulationFoam/README.md'
+    page: '/documentation/applications/circulationFoam.html'
+
+documentation/fluid-models/circulation0D.md:
+  - from: '../README.md'
+    page: '/documentation/fluid-models/circulationModels.html'
+  - from: '../README.md#swapping-0d-for-3d'
+    page: '/documentation/fluid-models/circulationModels.html#swapping-0d-for-3d'
+
+documentation/fluid-models/circulationModels.md:
+  - from: 'circulation0D/README.md'
+    page: '/documentation/fluid-models/circulation0D.html'
 
 documentation/fluid-solid-interfaces/README.md:
   - from: '../solidModels/meshMotionTotalDispSolid/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/solidModels/meshMotionTotalDispSolid/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/solidModels/meshMotionTotalDispSolid/README.md'
+    page: '/documentation/solid-models/meshMotionTotalDispSolid.html'
 
 documentation/material-models/anisotropicBiotElastic.md:
   - from: '../../../../../tutorials/solids/poroelasticity/rodAndSeabed/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/poroelasticity/rodAndSeabed.html'
   - from: '../README.md'
     page: '/documentation/material-models/'
+
+documentation/material-models/diffusionElastic.md:
+  - from: '../../../fluidSolidInterfaces/README.md'
+    page: '/documentation/fluid-solid-interfaces/'
+  - from: '../../README.md'
+    page: '/documentation/material-models/mechanical-law.html'
+  - from: '../README.md'
+    page: '/documentation/material-models/'
+  - from: '../linearElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/linearElastic.html'
+
+documentation/material-models/diffusionHyperElastic.md:
+  - from: '../../../fluidSolidInterfaces/README.md'
+    page: '/documentation/fluid-solid-interfaces/'
+  - from: '../../README.md'
+    page: '/documentation/material-models/mechanical-law.html'
+  - from: '../README.md'
+    page: '/documentation/material-models/'
+  - from: '../neoHookeanElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/neoHookeanElastic.html'
 
 documentation/material-models/electroMechanicalLaw.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
@@ -44,8 +86,7 @@ documentation/material-models/electroMechanicalLaw.md:
   - from: '../README.md'
     page: '/documentation/material-models/'
   - from: '../viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/viscousHolzapfelOgden.html'
 
 documentation/material-models/GuccioneElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem1'
@@ -68,6 +109,16 @@ documentation/material-models/HolzapfelGasserOgdenElastic.md:
     page: '/documentation/solid-models/coupledPressureDisplacementSolid.html'
   - from: '../../../solidModels/nonLinGeomTotalLagTotalDispSolid/README.md'
     page: '/documentation/solid-models/nonLinGeomTotalLagTotalDispSolid.html'
+
+documentation/material-models/isotropicFungElastic.md:
+  - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem2'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.html'
+  - from: '../../../solidModels/coupledPressureDisplacementSolid/README.md'
+    page: '/documentation/solid-models/coupledPressureDisplacementSolid.html'
+  - from: '../../../solidModels/nonLinGeomTotalLagTotalDispSolid/README.md'
+    page: '/documentation/solid-models/nonLinGeomTotalLagTotalDispSolid.html'
+  - from: '../GuccioneElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/GuccioneElastic.html'
 
 documentation/material-models/linearElastic.md:
   - from: '../../../../../tutorials/fluidSolidInteraction/3dTube/README.md'
@@ -99,8 +150,7 @@ documentation/material-models/linearElastic.md:
   - from: '../README.md'
     page: '/documentation/material-models/'
   - from: '../logStrainMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/logStrain.html'
 
 documentation/material-models/linearElasticMisesPlastic.md:
   - from: '../../../../../tutorials/solids/elastoplasticity/perforatedPlate/README.md'
@@ -108,8 +158,11 @@ documentation/material-models/linearElasticMisesPlastic.md:
   - from: '../README.md'
     page: '/documentation/material-models/'
   - from: '../logStrainMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/logStrain.html'
+
+documentation/material-models/linearElasticMisesPlasticLemaitreDamage.md:
+  - from: '../logStrainMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/logStrain.html'
 
 documentation/material-models/linearElasticMohrCoulombPlastic.md:
   - from: '../../../../../tutorials/solids/poroelasticity/stripFooting/README.md'
@@ -118,6 +171,10 @@ documentation/material-models/linearElasticMohrCoulombPlastic.md:
     page: '/tutorials/more-tutorials/solid-mechanics/poroelasticity/suctionCaission.html'
   - from: '../README.md'
     page: '/documentation/material-models/'
+
+documentation/material-models/logStrain.md:
+  - from: '../linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/linearElasticMisesPlasticLemaitreDamage.html'
 
 documentation/material-models/MooneyRivlinElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/cylinderCrush/README.md'
@@ -232,28 +289,23 @@ documentation/material-models/README.md:
   - from: 'anisotropicBiotElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/anisotropicBiotElastic.html'
   - from: 'diffusionElasticMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/diffusionElasticMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/diffusionElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/diffusionElastic.html'
   - from: 'diffusionHyperElasticMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/diffusionHyperElasticMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/diffusionHyperElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/diffusionHyperElastic.html'
   - from: 'electroMechanicalLawMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/electroMechanicalLaw.html'
   - from: 'isotropicFungElasticMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/isotropicFungElasticMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/isotropicFungElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/isotropicFungElastic.html'
   - from: 'linearElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElastic.html'
   - from: 'linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/linearElasticMisesPlasticLemaitreDamage.html'
   - from: 'linearElasticMisesPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMisesPlastic.html'
   - from: 'linearElasticMohrCoulombPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMohrCoulombPlastic.html'
   - from: 'logStrainMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/logStrainMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/logStrain.html'
   - from: 'neoHookeanElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/neoHookeanElastic.html'
   - from: 'neoHookeanElasticMisesPlasticMechanicalConstitutiveLaw/README.md'
@@ -263,8 +315,7 @@ documentation/material-models/README.md:
   - from: 'thermoMechanicalLawMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/thermoMechanicalLaw.html'
   - from: 'viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/viscousHolzapfelOgdenMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/viscousHolzapfelOgden.html'
   - from: 'viscousHookeanElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/viscousHookeanElastic.html'
 
@@ -302,6 +353,20 @@ documentation/material-models/thermoMechanicalLaw.md:
   - from: '../../README.md#scalar-inputs-from-another-case-directory'
     page: '/documentation/material-models/mechanical-law.html#scalar-inputs-from-another-case-directory'
 
+documentation/material-models/viscousHolzapfelOgden.md:
+  - from: '../../../../../applications/utilities/README.md'
+    page: '/documentation/applications/utilities.html'
+  - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
+  - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
+  - from: '../GuccioneElasticMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/GuccioneElastic.html'
+  - from: '../electroMechanicalLawMechanicalConstitutiveLaw/README.md'
+    page: '/documentation/material-models/electroMechanicalLaw.html'
+
 documentation/material-models/viscousHookeanElastic.md:
   - from: '../../../../../tutorials/solids/viscoelasticity/viscoTube/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/viscoelasticity/viscoTube.html'
@@ -313,6 +378,10 @@ documentation/material-models/viscousHookeanElastic.md:
 documentation/solid-models/coupledPressureDisplacementSolid.md:
   - from: '../linGeomTotalDispSolid/README.md'
     page: '/documentation/solid-models/linGeomTotalDispSolid.html'
+
+documentation/solid-models/linGeomVelocitySolid.md:
+  - from: '../nonLinGeomTotalLagVelocitySolid/README.md'
+    page: '/documentation/solid-models/nonLinGeomTotalLagVelocitySolid.html'
 
 documentation/under-the-hood/README.md:
   - from: 'mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md'

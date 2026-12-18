@@ -1,0 +1,1 @@
+../../imported/solids4foam/src/solids4FoamModels/solidModels/fvPatchFields/solidTraction/README.md

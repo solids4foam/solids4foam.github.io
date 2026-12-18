@@ -1,0 +1,1 @@
+../../imported/solids4foam/src/solids4FoamModels/fluidSolidInterfaces/newtonQuasiMonolithicCouplingInterface/README.md
