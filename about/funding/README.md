@@ -18,7 +18,7 @@ We gratefully acknowledge the funding bodies and programmes below.
 | Taighde Éireann – Research Ireland | I-Form, the Research Ireland Centre for Advanced Manufacturing | 16/RC/3872 and 21/RC/10295_P2 |
 | Taighde Éireann – Research Ireland | NexSys, Next Generation Energy Systems | 21/SPP/3756 |
 | Taighde Éireann – Research Ireland | Laureate Award | IRCLA/2017/45 |
-| Enterprise Ireland | Industry–academic collaboration projects | |
+| Enterprise Ireland | IComp, the Irish Composites Centre | |
 | Croatian Science Foundation (HRZZ) | Research projects at the University of Zagreb | |
 | Bekaert | Bekaert University Technology Centre at University College Dublin | |
 
