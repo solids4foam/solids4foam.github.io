@@ -546,8 +546,9 @@ In the `system/controlDict`, `endTime` and `deltaT` should both be 1, as we are
  `libs` entry, which loads a library that is specific to the `plateHole` case,
  should be removed. The `forceDisp1`
  and `plateHoleAnalyticalSolution1` entries in `functions` should be removed, and
- for `pointDisp`, we can set the value to `(0.0055 0 0)` to monitor the
- displacement at this point.
+ for `pointDisp`, we can set the value to `(0.112 0 -0.0076)`, the centre of
+ the loaded face on the symmetry plane, to monitor the displacement where the
+ load is applied.
 
 ## Step 4. Running the Case
 
@@ -626,7 +627,9 @@ filter, where the `D` displacement field is selected as the *Vector,* and a
 *Scale Factor* of 100 allows the deformation to be seen.
 
 The end of the log file reports the maximum von Mises stress, which is 53.5 MPa
-in this run; the largest displacement magnitude is 0.102 mm.
+in this run; the largest displacement magnitude is 0.102 mm. The displacement
+of the monitored point, written to
+`postProcessing/0/solidPointDisplacement_pointDisp.dat`, is 0.0625 mm.
 
 ![Case geometry and mesh](images/openEndWrench-results.png)
 
