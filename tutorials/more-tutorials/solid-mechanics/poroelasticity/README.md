@@ -7,7 +7,7 @@ sort: 8
 ## Overview
 
 The tutorials described in this section are located in the
-`tutorials/solid/poroelasticity` directory.
+`tutorials/solids/poroelasticity` directory.
 
 ---
 

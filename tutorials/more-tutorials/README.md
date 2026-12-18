@@ -6,10 +6,10 @@ sort: 2
 
 You can find more solids4foam tutorials below.
 
-Is there are particular case or feature you would like to see? How about
+Is there a particular case or feature you would like to see? How about
 proposing it as an issue on the
 [GitHub page](https://github.com/solids4foam/solids4foam/issues)? Or, even
-better, create a fork or
+better, create a fork of
 [solids4foam on GitHub](https://github.com/solids4foam/solids4foam) and create a
 pull request to contribute a tutorial.
 

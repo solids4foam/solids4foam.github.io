@@ -25,15 +25,15 @@ Prepared by: Ivan Batistić and Philip Cardiff
 
 Prerequisites for this tutorial are:
 
-- `solids4foam-v2.4` compiled with `PETSc` support
+- `solids4foam-v2.4` compiled with `PETSc` support, where `PETSc` is built with
+  `hypre`
 - `openfoam2412`
 - `Gmsh-4.14`
 - `ParaView-5.13.2`
 
 It is possible to follow the tutorial steps with other `OpenFOAM`, `Gmsh` and
 `ParaView` versions, but be aware of possible minor differences. The high-order
-discretisation and the `PETScSNES` solution algorithm are not available in
-solids4foam versions before v2.4.
+discretisation is not available in solids4foam versions before v2.4.
 
 ## Problem description
 
@@ -476,7 +476,7 @@ solidModel     linearGeometryTotalDisplacement;
 
 linearGeometryTotalDisplacementCoeffs
 {
-    // Solution algorithm: segregated (default) or PETScSNES (Newton)
+    // Solution algorithm: implicitSegregated (default) or PETScSNES (Newton)
     solutionAlgorithm    PETScSNES;
 
     // High-order (quadratic) reconstruction of the displacement field
@@ -487,6 +487,8 @@ linearGeometryTotalDisplacementCoeffs
 
         displacement
         {
+            type movingLeastSquares;
+
             polynomialOrder 2;
 
             faceStencilExtraCells 55;
@@ -516,6 +518,7 @@ The `highOrderCoeffs` dictionary controls the high-order discretisation:
 - `highOrderResidual true` evaluates the momentum residual with the quadratic
   reconstruction. `highOrderJacobian false` keeps the standard second-order
   Jacobian as the preconditioner, which is cheaper to assemble.
+- `type movingLeastSquares` selects the least-squares reconstruction scheme.
 - `polynomialOrder 2` selects quadratic polynomials.
 - `faceStencilExtraCells 55` sets the extra number of neighbour cells added to the
   stencil of each face for the reconstruction. The `plateHole` case uses cubic
@@ -556,8 +559,9 @@ discretisation and are not compatible with the high-order residual.
 ```tip
 The `PETScSNES` algorithm and the high-order discretisation require a
 `solids4foam` build with `PETSc` support. If your build does not have it, set
-`solutionAlgorithm` to `implicitSegregated` and remove the `highOrderCoeffs`
-dictionary to use the segregated algorithm.
+`solutionAlgorithm` to `implicitSegregated`, remove the `highOrderCoeffs`
+dictionary and copy `system/fvSolution.segregated` from the `plateHole` case to
+`system/fvSolution` to use the segregated algorithm.
 ```
 
 The gravitational acceleration is set in the `constant/g` file. We apply the
@@ -753,8 +757,6 @@ Selecting least-squares reconstruction scheme movingLeastSquares
 Max epsilonEq = 0.0010944
 Max sigmaEq (von Mises stress) = 3.04001e+06
 ExecutionTime = 485.68 s  ClockTime = 499 s
-
-The momentum equation converged in all time-steps
 
 End
 ...

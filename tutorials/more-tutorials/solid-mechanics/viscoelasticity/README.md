@@ -6,8 +6,8 @@ sort: 6
 
 ## Overview
 
-The tutorials described in this section are located in
-`tutorials/solid/viscoelasticity` directory.
+The tutorials described in this section are located in the
+`tutorials/solids/viscoelasticity` directory.
 
 ---
 

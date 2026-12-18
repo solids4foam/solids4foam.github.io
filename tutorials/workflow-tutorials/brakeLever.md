@@ -19,12 +19,13 @@ Prepared by: Ivan Batistić and Philip Cardiff
 
 Prerequisites for this tutorial are:
 
-- `solids4foam-v2.2`
-- `openfoam2312`
-- `ParaView-5.13.2`
+- `solids4foam`
+- `OpenFOAM` (OpenFOAM.com), including `cfMesh`
+- `ParaView`
 
-It is possible to follow the tutorial steps with other `OpenFOAM` and
-`ParaView` versions, but be aware of possible minor differences.
+The terminal output shown on this page is from `OpenFOAM-v2512`. The mesh and the
+number of iterations can differ slightly with other versions, compilers and
+numbers of cores.
 
 ## Problem description
 
@@ -53,10 +54,10 @@ For convenience, we will set up the `SOLIDS4FOAM_DIR`
  applicable to all users:
 
 ```bash
-echo 'export SOLIDS4FOAM_DIR=<PATH_TO_SOLIDS4FOAM>'
+export SOLIDS4FOAM_DIR=<PATH_TO_SOLIDS4FOAM>
 ```
 
-where you should replace`<PATH_TO_SOLIDS4FOAM>` with the location
+where you should replace `<PATH_TO_SOLIDS4FOAM>` with the location
  of the solids4foam directory on your system. Optionally, make it permanent
  by adding it to `~/.bashrc`:
 
@@ -129,7 +130,7 @@ cp -r $SOLIDS4FOAM_DIR/tutorials/solids/linearElasticity/plateHole/* .
 ```
 
 The `cfMesh` mesher comes with OpenFOAM (OpenFOAM.com) as a sub-module, so you
- You need to compile it before you can use it. This can be done with the
+ need to compile it before you can use it. This can be done with the
  following commands:
 
 ```bash
@@ -140,13 +141,18 @@ cd cfmesh
 ./Allwmake
 ```
 
+```note
+In recent OpenFOAM.com versions, e.g. OpenFOAM-v2412 and OpenFOAM-v2512, the
+ sub-module is located in the `plugins` directory instead of `modules`.
+```
+
 Once the compilation is successful, return to your `brakeLever` case directory.
  Meshing with `cfMesh` is controlled by the `system/meshDict` file. We will copy
  a suitable example from the `wobblyNewton` solids4foam tutorial:
 
 ```bash
-cp $SOLIDS4FOAM_DIR/tutorials/solids/linearElasticity/wobblyNewton/ \
- system/meshDict system/
+cp $SOLIDS4FOAM_DIR/tutorials/solids/linearElasticity/wobblyNewton/system/meshDict \
+ system/
 ```
 
 Next, let us check the geometry file. The `surfaceCheck` utility provides
@@ -154,7 +160,7 @@ Next, let us check the geometry file. The `surfaceCheck` utility provides
 
 ```bash
 surfaceCheck brakeLever.stl
-rm -rf *.obj
+rm -rf *.obj *.vtp
 ```
 
 ```plaintext
@@ -225,7 +231,7 @@ which will extract all edges where the angle between adjacent faces is 30
  file name in `system/meshDict`:
 
 ```plaintext
-surfaceFile "brakeLever_scaled_edge.stl";
+surfaceFile "brakeLever_scaled_edge.fms";
 ```
 
 With the feature edge file specified, run the mesher again and view the result:
@@ -248,26 +254,26 @@ checkMesh
 ```
 
 From the output of `checkMesh`, we can see that the mesh passed the
- test and is OK for use:
+ test and is OK for use. It has 31316 cells:
 
 ```plaintext
 ...
 Checking geometry...
-        Overall domain bounding box (-0.0303905 -0.0243743 -0.00450006)
-        (0.0203966 0.16956 0.00450007)
+        Overall domain bounding box (-0.0303903 -0.0243743 -0.00450006)
+        (0.0203966 0.16956 0.00450006)
         Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
         Mesh has 3 solution (non-empty) directions (1 1 1)
-        Boundary openness (6.16467e-16 -3.41217e-17 1.354e-16) OK.
-        Max cell openness = 3.17123e-16 OK.
-        Max aspect ratio = 8.35448 OK.
-        Minimum face area = 2.98537e-08. Maximum face area = 1.96001e-06.
+        Boundary openness (5.67493e-17 4.2593e-17 -3.28188e-16) OK.
+        Max cell openness = 3.22106e-16 OK.
+        Max aspect ratio = 8.21087 OK.
+        Minimum face area = 2.59843e-08. Maximum face area = 1.95888e-06.
         Face area magnitudes OK.
-        Min volume = 4.77543e-12. Max volume = 1.29557e-09.
+        Min volume = 4.16993e-12. Max volume = 1.271e-09.
         Total volume = 2.41888e-05. Cell volumes OK.
-        Mesh non-orthogonality Max: 52.2587 average: 9.14128
+        Mesh non-orthogonality Max: 52.1418 average: 9.04964
         Non-orthogonality check OK.
         Face pyramids OK.
-        Max skewness = 1.21589 OK.
+        Max skewness = 1.15687 OK.
         Coupled point location match (average 0) OK.
 Mesh OK.
 ```
@@ -294,10 +300,10 @@ For a more thorough check, run: `checkMesh -allGeometry -allTopology`.
 If `checkMesh` reports that the mesh is not OK, it must be improved.
  The severity of warnings is indicated by asterisks (*, **, ***), with *** being
  the most critical. You can adjust the warning thresholds for these metrics in a
- `system/meshQualityDict` file (add -meshQuality flag when runnig checkMesh).
- The default trehold values can be found at, for example,
+ `system/meshQualityDict` file (add -meshQuality flag when running checkMesh).
+ The default threshold values can be found at, for example,
  `OpenFOAM-v2312/src/OpenFOAM/meshes/primitiveMesh/
- primitiveMeshCheck/primitiveMeshCheck.C` file'
+ primitiveMeshCheck/primitiveMeshCheck.C` file.
 ```
 
 The mesh is written in `constant/polyMesh` directory in OpenFOAM format, using
@@ -409,7 +415,7 @@ mechanical
     {
         type            linearElastic;
         rho             rho [1 -3 0 0 0 0 0] 2700;
-        E               E [1 -1 -2 0 0 0 0] 70+9;
+        E               E [1 -1 -2 0 0 0 0] 70e+9;
         nu              nu [0 0 0 0 0 0 0] 0.33;
     }
 );
@@ -428,19 +434,16 @@ solidModel     linearGeometryTotalDisplacement;
     // Maximum number of momentum correctors
     nCorrectors     20000;
 
-    // Solution tolerance for displacement
-    solutionTolerance 1e-05;
-
-    // Alternative solution tolerance for displacement
-    alternativeTolerance 1e-05;
-
-    // Material law solution tolerance
-    materialTolerance 1e-05;
+    // Relative tolerance for the momentum equation residual
+    rTol            1e-05;
 
     // Write frequency for the residuals
     infoFrequency   100;
 }
 ```
+
+If `nCorrectors` is reached before the momentum equation has converged, the run
+ stops with an error.
 
 ```tip
 For a detailed explanation of the entries in the `solidProperties` dictionary,
@@ -451,17 +454,16 @@ For a list of the solid models currently available
  in `solids4foam`, check this [page](https://www.solids4foam.com/documentation/solid-models/).
 ```
 
-The other files in the `constant` directory (`physicalProperties`, `dynamicMeshDict`)
+The other files in the `constant` directory (`physicsProperties`, `dynamicMeshDict`)
  can remain unchanged. The `g` file can be modified if you wish to include
  gravitational effects.
 
 ### Numerical Schemes and Run-Time Control
 
-The discretisation schemes in `system/fvSchemes` are mostly suitable, but it is
- important to ensure they are compatible with your OpenFOAM version. Different
- versions may use different names for gradient schemes (e.g., `pointCellsLeastSquares`).
- The `solids4Foam::convertCaseFormat` command, which we will add to the `Allrun`
- script later, automatically handles these updates.
+The discretisation schemes in `system/fvSchemes` are suitable for this case, so
+ we can leave them as they are. The `solids4Foam::convertCaseFormat` command,
+ which we will add to the `Allrun` script later, automatically makes the changes
+ that a case needs to run with foam-extend or OpenFOAM.org.
 
 In `system/fvSolution`, we can set solver settings and relaxation factors.
  Applying a small amount of under-relaxation to the displacement field `D` can
@@ -507,9 +509,10 @@ For this reason, a relatively loose relative tolerance (`relTol`) is used for
  specific problem.
 ```
 
-Finally, in `system/controlDict`, we need to clean up the `functions` entry by
- removing `forceDisp1` and `plateHoleAnalyticalSolution1`, which were copied from
- the tutorial case. We can also adjust the `pointDisp` function to monitor the
+Finally, in `system/controlDict`, we need to remove the `libs` entry, which loads a
+ library that is specific to the `plateHole` case, and clean up the `functions`
+ entry by removing `forceDisp1` and `plateHoleAnalyticalSolution1`, which were
+ copied from the tutorial case. We can also adjust the `pointDisp` function to monitor the
  displacement at a specific point on our brake lever. You will need to choose a
  coordinate that lies on the lever's geometry.
 
@@ -534,8 +537,8 @@ numberOfSubdomains 6;
 method scotch;
 ```
 
-To run the case, we will modify existing `Allrun` script. The script should look
- like this:
+To run the case, we will replace the contents of the `Allrun` script copied from
+ the `plateHole` case. The script should look like this:
 
 ```bash
 #!/bin/bash
@@ -575,46 +578,57 @@ tail -f log.solids4Foam
 ```
 
 ```plaintext
-Evolving solid solver
+Evolving solid solver using an implicit segregated approach
 Solving the momentum equation for D
-setCellDisplacements: reading cellDisplacements
-    Corr, res, relRes, matRes, iters
-    100, 0.0140041, 0.00915755, 0, 134
-    200, 0.00660016, 0.00428296, 0, 146
-    300, 0.00398494, 0.0029169, 0, 130
-    400, 0.00329534, 0.0020852, 0, 137
-    500, 0.00161131, 0.00166415, 0, 137
-    600, 0.00148513, 0.00134746, 0, 138
-    700, 0.00122678, 0.00107629, 0, 136
-    800, 0.00143081, 0.000964108, 0, 139
-    900, 0.000613834, 0.000810128, 0, 143
-    1000, 0.000769182, 0.000691791, 0, 137
-    1100, 0.000538599, 0.000636424, 0, 139
-    1200, 0.000537587, 0.000558763, 0, 138
-    1300, 0.000473058, 0.000502587, 0, 140
-    1400, 0.000406682, 0.00044205, 0, 142
+Initial Residual Norm = 1.73205
+Initial Solution Norm = 3.23128e-05
+ Iteration       Residual Norm           Step Norm
+       100           0.0176685         1.10743e-05
+       200          0.00810137         9.38561e-06
+       300          0.00511655         8.19379e-06
 ...
+     10900         1.81303e-05         1.20864e-07
+     11000          1.7551e-05         1.17081e-07
+     11029: Converged - Relative residual tolerance met.
+Max epsilonEq = 0.000182718
+Max sigmaEq (von Mises stress) = 1.44251e+07
 ```
 
-The solver log file is printing residuals as follows:
+Every `infoFrequency` outer correctors, the solver prints:
 
-- `res`: This is residual of linear solver being used to solve system of equation.
+- `Iteration`: the number of the outer corrector.
 
-- `relRes`: This is the relative residual, indicating the relative change in
-the solution between two successive iterations.
+- `Residual Norm`: the initial residual of the linear system for `D` in this
+corrector.
 
-- `matRes`: This column, which is zero here, is only used for non-linear
-material models.
+- `Step Norm`: the norm of the change in `D` in this corrector.
 
-- `iters`: This is the number of iterations performed by the linear solver.
+The outer correctors stop when the residual norm falls below `rTol` times the
+ initial residual norm, or when the step norm falls below `sTol` (`1e-10` by
+ default) times the norm of `D`. The solver then prints which of the criteria
+ was met.
 
 This case is dominated by bending, which presents a challenge for segregated
  solvers due to the strong coupling between displacement components. As a result,
- a higher number of outer correctors (`nCorr`) is required to reach
- convergence.
+ a higher number of outer correctors (`nCorrectors`) is required to reach
+ convergence. Here, 11029 outer correctors were needed, which took about 7 minutes
+ on 6 cores of an Apple desktop computer; the run time depends on the machine.
+
+The `pointDisp` function writes the displacement of the monitored point to
+ `postProcessing/0/solidPointDisplacement_pointDisp.dat`. Its magnitude is
+ 0.265 mm in this run.
+
+```note
+As convergence is slow, the solution still changes after the residual has fallen
+ by five orders of magnitude. With `rTol` set to `1e-07` and `nCorrectors` to
+ `40000`, the case needs about 26500 outer correctors, and the displacement of the
+ monitored point increases by 3% to 0.273 mm, while the maximum von Mises stress
+ increases by 1% to 14.6 MPa. Use a tighter tolerance when accurate values are
+ needed.
+```
 
 While the solver is running, you can inspect how the domain was decomposed by
- visualizing the `cellDist` field in ParaView. The field is generated using
+ visualising the `cellDist` field in ParaView. The field is generated using
  `-cellDist` flag when running `decomposePar` command.
 
 ![Case geometry and mesh](images/brakeLever-processors.png)

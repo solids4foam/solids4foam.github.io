@@ -8,7 +8,7 @@ sort: 1
 
 ## Ethos
 
-The solids4foam project aims is to develop an OpenFOAM toolbox for solid
+The solids4foam project aims to develop an OpenFOAM toolbox for solid
 mechanics and fluid-solid interactions that is:
 
 - intuitive to **use** for new users
@@ -22,7 +22,7 @@ In addition, the toolbox aims to be compatible with all major OpenFOAM forks.
 
 ## How the Pieces Fit Together
 
-There is one solver, [`solids4Foam`](applications/solids4Foam.md), and it
+There is one main solver, [`solids4Foam`](applications/solids4Foam.md), and it
 contains no details of the physics or the discretisation. Instead it creates a
 run-time selectable `physicsModel` and advances it in time. The `type` entry in
 `constant/physicsProperties` chooses one of three families:
@@ -39,27 +39,31 @@ or updated Lagrangian formulation is used, whether the discretisation is
 cell-centred or vertex-centred, and whether the solution algorithm is
 segregated, coupled or explicit.
 
-A **fluid model** solves the flow equations; most are ports of a standard
-OpenFOAM solver into class form, for example `pimpleFluid` from `pimpleDyMFoam`
-and `interFluid` from `interDyMFoam`.
+A **fluid model** solves the flow equations. Some are ports of a standard
+OpenFOAM solver into class form, for example `pimpleFluid` from `pimpleFoam` and
+`interFluid` from `interFoam`, while others, such as `newtonIcoFluid`, are
+specific to solids4foam.
 
 A **fluid-solid interface** owns one fluid model and one solid model and
-implements the partitioned coupling algorithm between them, for example
-`fixedRelaxationCouplingInterface`, `AitkenCouplingInterface`,
-`IQNILSCouplingInterface`, `weakCouplingInterface` and
-`oneWayCouplingInterface`. The differences between these are explored in
-[tutorial 4](../tutorials/tutorial4.md).
+implements the coupling algorithm between them. The partitioned algorithms
+include `fixedRelaxation`, `Aitken`, `IQNILS`, `weakCoupling` and
+`oneWayCoupling`, while `NewtonQuasiMonolithic` solves the fluid and solid
+equations together in one nonlinear system using PETSc. Several of these are
+compared in [tutorial 4](../tutorials/tutorial4.md).
 
 The constitutive behaviour of a solid is kept separate from the solid model
 that uses it, so the two can be varied independently:
-`constant/mechanicalProperties` selects one or more `mechanicalLaw` objects,
-which return the stress for a given deformation, and
-`constant/thermalProperties` does the same for thermal behaviour.
+`constant/mechanicalProperties` selects one or more `mechanicalConstitutiveLaw`
+objects, which return the stress for a given deformation, and
+`constant/thermalProperties` selects the `thermalLaw` that gives the specific
+heat capacity and thermal conductivity. See
+[material models](material-models/README.md).
 
 ```Note
 Standard solvers in OpenFOAM can differ significantly between OpenFOAM forks.
-solids4foam aims to include the fork-specific solver versions, e.g. when using
-OpenFOAM-v2012, `pimpleFluid` is a port of `pimpleDyMFoam` from OpenFOAM-v2012.
+solids4foam aims to include the fork-specific solver versions, e.g. `pimpleFluid`
+is based on `pimpleFoam` with OpenFOAM.com and OpenFOAM.org, and on
+`pimpleDyMFoam` with foam-extend.
 ```
 
 Run-time post-processing is provided by the
@@ -74,6 +78,7 @@ The solids4foam toolbox follows the OpenFOAM structure:
 
 ```bash
 solids4foam
+├── Alltest
 ├── Allwclean
 ├── Allwmake
 ├── README.md
@@ -82,21 +87,22 @@ solids4foam
 ├── applications
 │   ├── scripts
 │   ├── solvers
+│   │   ├── circulationFoam
 │   │   └── solids4Foam
 │   ├── test
 │   └── utilities
 ├── optionalFixes
 ├── src
 │   ├── RBFMeshMotionSolver
-│   ├── abaqusUMATs
-│   ├── blockCoupledSolids4FoamTools
-│   ├── higherOrderHelpers
+│   ├── circulationModels
+│   ├── immersedBoundary
 │   └── solids4FoamModels
+├── tests
 └── tutorials
-    ├── Alltest
     ├── fluidSolidInteraction
     ├── fluids
-    └── solids
+    ├── solids
+    └── thermoFluidSolidInteraction
 ```
 
 - `Allwmake` and `Allwclean` compile and clean the toolbox:
@@ -106,17 +112,21 @@ solids4foam
   > ./Allwclean
   ```
 
+- `Alltest` runs the tutorials as smoke tests and regression tests.
 - `ThirdParty`: solids4foam optionally uses some third-party code (e.g. Eigen,
   PETSc): for more details, see the
   [installation guide](../installation/README.md).
-- `applications`: contains the `solids4Foam` solver, a small number of helper
+- `applications`: contains the `solids4Foam` solver, the `circulationFoam` solver
+  for lumped-parameter (0D) circulation models, a small number of helper
   utilities, and the Bash functions used by the tutorials; see
   [applications](applications/README.md).
 - `src`: contains the libraries used by the `solids4Foam` solver, of which
   `solids4FoamModels` is the main one, defining the fluid, solid and
   fluid-solid interaction algorithms; see [under the hood](under-the-hood/README.md).
-- `tutorials`: contains example cases for fluid, solid and fluid-solid
-  interaction analyses; many of these are described in the
+  The `circulationModels` and `immersedBoundary` libraries are only built with
+  OpenFOAM.com.
+- `tutorials`: contains example cases for fluid, solid, fluid-solid interaction
+  and thermo-fluid-solid interaction analyses; many of these are described in the
   [tutorials guide](../tutorials/README.md).
 
 The `solids4FoamModels` library is organised by the components above:
@@ -129,6 +139,7 @@ solids4foam
         ├── fluidModels
         ├── fluidSolidInterfaces
         ├── functionObjects
+        ├── higherOrderHelpers
         ├── mechanicalConstitutiveLaw
         ├── numerics
         ├── physicsModel
