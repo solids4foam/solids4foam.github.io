@@ -9,6 +9,12 @@ about/contributing/README.md:
   - from: '.github/review/README.md'
     url: 'https://github.com/solids4foam/solids4foam/blob/development/.github/review/README.md'
     src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/.github/review/README.md'
+  - from: '.github/review/README.md#risk-label'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/.github/review/README.md#risk-label'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/.github/review/README.md'
+  - from: '.github/review/core-developers.json'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/.github/review/core-developers.json'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/.github/review/core-developers.json'
   - from: 'CODE_OF_CONDUCT.md'
     page: '/about/contributing/code-of-conduct.html'
 
