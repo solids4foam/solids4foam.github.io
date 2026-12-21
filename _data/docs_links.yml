@@ -179,6 +179,9 @@ documentation/material-models/linearElasticMohrCoulombPlastic.md:
     page: '/documentation/material-models/'
 
 documentation/material-models/logStrain.md:
+  - from: '../linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
   - from: '../linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMisesPlasticLemaitreDamage.html'
 
@@ -302,6 +305,9 @@ documentation/material-models/README.md:
     page: '/documentation/material-models/electroMechanicalLaw.html'
   - from: 'isotropicFungElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/isotropicFungElastic.html'
+  - from: 'linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
   - from: 'linearElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElastic.html'
   - from: 'linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
