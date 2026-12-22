@@ -184,6 +184,9 @@ documentation/material-models/logStrain.md:
     src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticGTNPlasticMechanicalConstitutiveLaw/README.md'
   - from: '../linearElasticMisesPlasticLemaitreDamageMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMisesPlasticLemaitreDamage.html'
+  - from: '../linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
 
 documentation/material-models/MooneyRivlinElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/cylinderCrush/README.md'
@@ -314,6 +317,9 @@ documentation/material-models/README.md:
     page: '/documentation/material-models/linearElasticMisesPlasticLemaitreDamage.html'
   - from: 'linearElasticMisesPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMisesPlastic.html'
+  - from: 'linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/src/solids4FoamModels/mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/linearElasticMisesPlasticPhaseFieldFractureMechanicalConstitutiveLaw/README.md'
   - from: 'linearElasticMohrCoulombPlasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/linearElasticMohrCoulombPlastic.html'
   - from: 'logStrainMechanicalConstitutiveLaw/README.md'
