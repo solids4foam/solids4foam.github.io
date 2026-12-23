@@ -58,7 +58,7 @@ For slender beams and cables, see
 | Arteries that are already under pressure | [`pulmonaryArteries`](more-tutorials/fluid-solid-interaction/pulmonaryArteries.md) | Robin-Neumann | not foam-extend, PETSc | 10 h on 16 cores (AMD EPYC 9684X) |
 | Wind on a membrane roof | [`membraneRoof`](more-tutorials/fluid-solid-interaction/membraneRoof.md) | IQN-ILS | OpenFOAM.com, PETSc | |
 | A solid that moves through a fixed fluid mesh | [`immersedHronTurekFsi2`](more-tutorials/fluid-mechanics/immersedBoundary/immersedHronTurekFsi2.md) | IQN-ILS, immersed boundary | OpenFOAM.com, PETSc | |
-| Fluid loads on a solid that hardly moves | [`oneWayCavity`](more-tutorials/fluid-solid-interaction/oneWayCavity.md) | One-way | all | |
+| Fluid loads on a solid, when its motion does not change the flow | [`oneWayCavity`](more-tutorials/fluid-solid-interaction/oneWayCavity.md) | One-way | all | |
 
 ---
 
@@ -110,13 +110,16 @@ pressure: run `./Allrun petscSnesPressure` in the hyperelastic `cooksMembrane`.
 ## Choose a fluid-solid coupling
 
 What matters most is how strongly the fluid resists the motion of the solid (the
-added mass). Set `fluidSolidInterface` in `constant/fsiProperties`:
+added mass). Set `fluidSolidInterface` in `constant/fsiProperties`; the Robin-Neumann
+coupling also needs the `elasticWallPressure` and `elasticWallVelocity` conditions
+on the fluid interface, as in
+[`3dTube`](more-tutorials/fluid-solid-interaction/3dTube.md):
 
 | The solid | Coupling to try | Needs |
 | --- | --- | --- |
-| Hardly moves | `oneWayCoupling` | |
+| Moves so little that the flow does not change | `oneWayCoupling` | |
 | Is heavy or stiff compared with the fluid | `Aitken` or `IQNILS` | |
-| Is about as dense as the fluid, or lighter, or encloses it, such as an artery | Robin-Neumann, as in `3dTube` | |
+| Is about as dense as the fluid, or lighter, or encloses it, such as an artery | Robin-Neumann: `fixedRelaxation`, with special conditions on the fluid interface | |
 | Is as above, or very thin and flexible | `NewtonQuasiMonolithic` | OpenFOAM.com, PETSc with hypre |
 
 [`womersleyTube`](more-tutorials/fluid-solid-interaction/womersleyTube.md), a pulse
