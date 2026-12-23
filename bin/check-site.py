@@ -18,7 +18,9 @@ Only the text of each page is checked, not the menu. Links to other sites are
 not followed. Run it from the top of the repository.
 """
 
+import html
 import os
+import posixpath
 import re
 import sys
 from html.parser import HTMLParser
@@ -31,7 +33,9 @@ KEY_PAGES = [
     "tutorials/index.html",
     "about/index.html",
 ]
-SITE = re.compile(r"https?://(?:www\.)?solids4foam\.com(?=/|$)")
+SITE = re.compile(
+    r"https?://(?:(?:www\.)?solids4foam\.com|solids4foam\.github\.io)(?=/|$)"
+)
 EXTERNAL = re.compile(r"[a-zA-Z][a-zA-Z0-9+.-]*:|//")
 RAW_TEXT = [
     ("maths", re.compile(r"\$\$")),
@@ -83,6 +87,11 @@ def output_path(source):
     return os.path.join(folder, name)
 
 
+def local(url):
+    """The URL without the address of this site, if it has it."""
+    return SITE.sub("", url) or "/"
+
+
 def read(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
@@ -97,7 +106,9 @@ def main():
 
     def built(path):
         """The built file for a path from the site root, or None."""
-        path = os.path.normpath(os.path.join(root, path.lstrip("/")))
+        # As in a browser, ".." cannot climb above the root
+        path = posixpath.normpath("/" + path).lstrip("/")
+        path = os.path.normpath(os.path.join(root, path))
         if os.path.isdir(path):
             path = os.path.join(path, "index.html")
         return path if os.path.isfile(path) else None
@@ -130,9 +141,12 @@ def main():
             if not target:
                 continue
             path = output_path(source)
-            target = target[1].strip("\"'")
+            target = local(target[1].strip("\"'"))
             page = built(path)
-            if not page or f'url={target}"' not in read(page):
+            refresh = page and re.search(
+                r'http-equiv="refresh" content="0; url=([^"]*)"', read(page)
+            )
+            if not refresh or local(html.unescape(refresh[1])) != target:
                 errors.append(f"{path}: does not redirect to {target}")
             elif not EXTERNAL.match(target):
                 if not built(unquote(target.partition("#")[0])):
@@ -152,7 +166,7 @@ def main():
         name = os.path.relpath(path, root)
         faults = warnings if name in published else errors
         for link in page.links:
-            url = SITE.sub("", link) or "/"
+            url = local(link)
             if EXTERNAL.match(url):
                 continue
             url, _, anchor = url.partition("#")
