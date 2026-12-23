@@ -6,6 +6,10 @@ sort: 2
 
 ## Where to start
 
+If you already know what you want to simulate, go to
+[Find a tutorial](find-a-tutorial.md), which lists cases by type of problem and helps
+to choose a solver.
+
 If you are new to solids4foam, work through these four tutorials in order. The
 first three run with every supported OpenFOAM variant and a standard build of
 solids4foam; the last one also needs
