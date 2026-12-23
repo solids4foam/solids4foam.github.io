@@ -1,0 +1,36 @@
+# Build the site as GitHub Pages does, and check the result
+name: Build Site
+
+on:
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          persist-credentials: false
+
+      # The action that GitHub Pages itself uses. Its image holds the gems, so
+      # there is nothing to install or cache.
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+          verbose: false
+
+      - name: Check the built site
+        run: python3 bin/check-site.py _site
