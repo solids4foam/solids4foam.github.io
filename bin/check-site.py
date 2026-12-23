@@ -141,7 +141,10 @@ def main():
             if not target:
                 continue
             path = output_path(source)
+            # The plugin takes a target without an address from the site root
             target = local(target[1].strip("\"'"))
+            if not EXTERNAL.match(target):
+                target = "/" + target.lstrip("/")
             page = built(path)
             refresh = page and re.search(
                 r'http-equiv="refresh" content="0; url=([^"]*)"', read(page)
@@ -149,7 +152,7 @@ def main():
             if not refresh or local(html.unescape(refresh[1])) != target:
                 errors.append(f"{path}: does not redirect to {target}")
             elif not EXTERNAL.match(target):
-                if not built(unquote(target.partition("#")[0])):
+                if not built(unquote(re.split("[?#]", target)[0])):
                     errors.append(
                         f"{path}: redirects to {target}, which does not exist"
                     )
