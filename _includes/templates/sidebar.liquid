@@ -12,7 +12,14 @@
             </form>
         </div>
         <div class="toctree py-2" data-spy="affix" role="navigation" aria-label="main navigation">
-            {% include templates/toctree.liquid %}
+            {%- comment -%}
+                The tree is the same on every page, and slow to build, so it is
+                built once. The entry of this page is marked afterwards.
+            {%- endcomment -%}
+            {%- capture toctree -%}{% include_cached templates/toctree.liquid %}{%- endcapture -%}
+            {%- capture entry -%}" data-page="{{ page.url }}"{%- endcapture -%}
+            {%- assign current_entry = entry | prepend: " current" -%}
+            {{ toctree | replace: entry, current_entry }}
         </div>
     </div>
 </div>

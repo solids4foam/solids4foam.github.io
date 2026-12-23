@@ -1,1 +1,3 @@
-../imported/solids4foam/tutorials/fluids/cylinderInChannel/README.md
+---
+redirect_to: /tutorials/more-tutorials/fluid-mechanics/cylinderInChannel.html
+---

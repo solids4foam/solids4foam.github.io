@@ -1,1 +1,3 @@
-../imported/solids4foam/tutorials/fluidSolidInteraction/3dTube/README.md
+---
+redirect_to: /tutorials/more-tutorials/fluid-solid-interaction/3dTube.html
+---

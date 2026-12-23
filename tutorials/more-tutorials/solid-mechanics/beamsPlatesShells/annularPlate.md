@@ -1,0 +1,1 @@
+../../../../imported/solids4foam/tutorials/solids/beamsPlatesShells/annularPlate/README.md

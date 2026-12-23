@@ -30,7 +30,7 @@ documentation/applications/circulationFoam.md:
   - from: '../../../tutorials/fluids/circulationModels'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluids/circulationModels'
   - from: '../../../tutorials/fluids/circulationModels/healthyHuman'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluids/circulationModels/healthyHuman'
+    page: '/tutorials/more-tutorials/fluid-mechanics/circulationModels/healthyHuman.html'
 
 documentation/applications/README.md:
   - from: 'solvers/circulationFoam/README.md'
@@ -78,13 +78,11 @@ documentation/material-models/diffusionHyperElastic.md:
 
 documentation/material-models/electroMechanicalLaw.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark1.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark2.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem3'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/LandEtAl2015/problem3'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem3.html'
   - from: '../../README.md#scalar-inputs-from-another-case-directory'
     page: '/documentation/material-models/mechanical-law.html#scalar-inputs-from-another-case-directory'
   - from: '../GuccioneElasticMechanicalConstitutiveLaw/README.md'
@@ -96,11 +94,11 @@ documentation/material-models/electroMechanicalLaw.md:
 
 documentation/material-models/GuccioneElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem1'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/LandEtAl2015/problem1'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem1.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem2'
     page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/LandEtAl2015/problem3'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/LandEtAl2015/problem3'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem3.html'
   - from: '../../../solidModels/coupledPressureDisplacementSolid/README.md'
     page: '/documentation/solid-models/coupledPressureDisplacementSolid.html'
   - from: '../../../solidModels/nonLinGeomTotalLagTotalDispSolid/README.md'
@@ -110,7 +108,7 @@ documentation/material-models/GuccioneElastic.md:
 
 documentation/material-models/HolzapfelGasserOgdenElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/ratCarotid'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/ratCarotid'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/ratCarotid.html'
   - from: '../../../solidModels/coupledPressureDisplacementSolid/README.md'
     page: '/documentation/solid-models/coupledPressureDisplacementSolid.html'
   - from: '../../../solidModels/nonLinGeomTotalLagTotalDispSolid/README.md'
@@ -211,28 +209,21 @@ documentation/material-models/neoHookeanElastic.md:
     url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/blockPunch/README.md'
     src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/blockPunch/README.md'
   - from: '../../../../../tutorials/solids/hyperelasticity/cantileverVibration/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/cantileverVibration/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/cantileverVibration/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/cantileverVibration.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/compressedSpheres/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/compressedSpheres/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/compressedSpheres/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/compressedSpheres.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/cooksMembrane/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/cooksMembrane/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/cooksMembrane/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/cooksMembrane.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/cylindricalPressureVessel/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylindricalPressureVessel.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/manufacturedSolution/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/manufacturedSolution/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/manufacturedSolution/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/manufacturedSolution.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/rubberSealing/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/rubberSealing/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/rubberSealing/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/rubberSealing.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/shallowIroning/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/shallowIroning/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/shallowIroning/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/shallowIroning.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/twistingHemisphere/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/twistingHemisphere/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/twistingHemisphere/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/twistingHemisphere.html'
   - from: '../../../../../tutorials/solids/linearElasticity/plateHole/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/linearElasticity/plateHole.html'
   - from: '../../../solidModels/coupledPressureDisplacementSolid/README.md'
@@ -268,8 +259,7 @@ documentation/material-models/OgdenElastic.md:
   - from: '../../../../../tutorials/solids/hyperelasticity/cylinderCrush/README.md'
     page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylinderCrush.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/rubberSealing/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/rubberSealing/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/rubberSealing/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/rubberSealing.html'
   - from: '../README.md'
     page: '/documentation/material-models/'
 
@@ -355,13 +345,13 @@ documentation/material-models/thermoMechanicalLaw.md:
   - from: '../../../../../tutorials/solids/thermoelasticity/hotCylinder/hotCylinder'
     page: '/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinder.html'
   - from: '../../../../../tutorials/solids/thermoelasticity/hotCylinder/hotCylinderPredefinedTFieldMultipleMaterials'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/thermoelasticity/hotCylinder/hotCylinderPredefinedTFieldMultipleMaterials'
+    page: '/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinderPredefinedTFieldMultipleMaterials.html'
   - from: '../../../../../tutorials/solids/thermoelasticity/hotSphere'
     page: '/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotSphere.html'
   - from: '../../../../../tutorials/solids/thermoelasticity/slabCooling'
     page: '/tutorials/more-tutorials/solid-mechanics/thermoelasticity/slabCooling.html'
   - from: '../../../../../tutorials/thermoFluidSolidInteraction/flowOverHeatedPlate'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/thermoFluidSolidInteraction/flowOverHeatedPlate'
+    page: '/tutorials/more-tutorials/thermo-fluid-solid-interaction/flowOverHeatedPlate.html'
   - from: '../../../../../tutorials/thermoFluidSolidInteraction/hotTJunction'
     page: '/tutorials/more-tutorials/thermo-fluid-solid-interaction/hotTJunction.html'
   - from: '../../../../../tutorials/thermoFluidSolidInteraction/thermalCavity'
@@ -375,11 +365,9 @@ documentation/material-models/viscousHolzapfelOgden.md:
   - from: '../../../../../applications/utilities/README.md'
     page: '/documentation/applications/utilities.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark1.html'
   - from: '../../../../../tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark2.html'
   - from: '../GuccioneElasticMechanicalConstitutiveLaw/README.md'
     page: '/documentation/material-models/GuccioneElastic.html'
   - from: '../electroMechanicalLawMechanicalConstitutiveLaw/README.md'
@@ -409,6 +397,14 @@ documentation/under-the-hood/README.md:
   - from: 'mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md'
     page: '/documentation/material-models/'
 
+tutorials/more-tutorials/fluid-mechanics/circulationModels/healthyHuman.md:
+  - from: '../../../../src/circulationModels/circulation0D/README.md'
+    page: '/documentation/fluid-models/circulation0D.html'
+
+tutorials/more-tutorials/fluid-mechanics/taylorCouetteFlow.md:
+  - from: '../immersedBoundary/immersedTaylorCouette/README.md'
+    page: '/tutorials/more-tutorials/fluid-mechanics/immersedBoundary/immersedTaylorCouette.html'
+
 tutorials/more-tutorials/fluid-solid-interaction/3dTube.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/3dTube/verification'
@@ -422,13 +418,58 @@ tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.md:
     url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/beamInCrossFlow/verification/README.md'
     src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/beamInCrossFlow/verification/README.md'
 
+tutorials/more-tutorials/fluid-solid-interaction/blobInTreacle.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/blobInTreacle/verification'
+
 tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/cavityFlexibleBottom/verification'
 
+tutorials/more-tutorials/fluid-solid-interaction/channelLeaflet.md:
+  - from: 'verification/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/channelLeaflet/verification/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/channelLeaflet/verification/README.md'
+
+tutorials/more-tutorials/fluid-solid-interaction/collapsibleChannel.md:
+  - from: 'verification/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/collapsibleChannel/verification/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/collapsibleChannel/verification/README.md'
+
+tutorials/more-tutorials/fluid-solid-interaction/manufacturedSolutionFSI.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/manufacturedSolutionFSI/verification'
+
+tutorials/more-tutorials/fluid-solid-interaction/mokLidDrivenCavity.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/mokLidDrivenCavity/verification'
+  - from: 'verification/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/mokLidDrivenCavity/verification/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/mokLidDrivenCavity/verification/README.md'
+
+tutorials/more-tutorials/fluid-solid-interaction/oneWayCavity.md:
+  - from: '../../../src/solids4FoamModels/fluidSolidInterfaces/README.md'
+    page: '/documentation/fluid-solid-interfaces/'
+
 tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/TurekHron2006/verification'
+
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/annularPlate.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/beamsPlatesShells/annularPlate/verification'
+
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/cantileverPlate.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/beamsPlatesShells/cantileverPlate/verification'
+
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/doublyClampedPlate.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/beamsPlatesShells/doublyClampedPlate/verification'
+
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/manufacturedSolutionPlate.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/beamsPlatesShells/manufacturedSolutionPlate/verification'
 
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/cooksMembrane.md:
   - from: 'verification/'
@@ -438,9 +479,23 @@ tutorials/more-tutorials/solid-mechanics/elastoplasticity/curvedBeams.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/elastoplasticity/curvedBeams/verification'
 
+tutorials/more-tutorials/solid-mechanics/fracture/crackingPlateHole.md:
+  - from: '../../linearElasticity/plateHole/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/linearElasticity/plateHole.html'
+  - from: '../crackingBeams/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/fracture/crackingBeams.html'
+
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/LandEtAl2015/problem2/verification'
+
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem3.md:
+  - from: '../problem2/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.html'
+
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/manufacturedSolution.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/hyperelasticity/manufacturedSolution/verification'
 
 tutorials/more-tutorials/solid-mechanics/linearElasticity/cantilever2d.md:
   - from: 'verification/'
@@ -463,6 +518,10 @@ tutorials/more-tutorials/solid-mechanics/linearElasticity/ellipticPlate.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/linearElasticity/ellipticPlate/verification'
 
+tutorials/more-tutorials/solid-mechanics/linearElasticity/manufacturedSolution.md:
+  - from: 'verification/'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/linearElasticity/manufacturedSolution/verification'
+
 tutorials/more-tutorials/solid-mechanics/linearElasticity/narrowTmember.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/linearElasticity/narrowTmember/verification'
@@ -475,15 +534,13 @@ tutorials/more-tutorials/solid-mechanics/linearElasticity/sphericalCavity.md:
   - from: 'verification/'
     url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/linearElasticity/sphericalCavity/verification'
 
-tutorials/tutorial3.md:
-  - from: '../../../src/solids4FoamModels/fluidSolidInterfaces/README.md'
-    page: '/documentation/fluid-solid-interfaces/'
+tutorials/more-tutorials/solid-mechanics/multiMaterial/multiMaterialPlate.md:
   - from: 'verification/'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/beamInCrossFlow/verification'
+    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/solids/multiMaterial/multiMaterialPlate/verification'
   - from: 'verification/README.md'
-    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/fluidSolidInteraction/beamInCrossFlow/verification/README.md'
-    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/fluidSolidInteraction/beamInCrossFlow/verification/README.md'
+    url: 'https://github.com/solids4foam/solids4foam/blob/development/tutorials/solids/multiMaterial/multiMaterialPlate/verification/README.md'
+    src: 'https://raw.githubusercontent.com/solids4foam/solids4foam/development/tutorials/solids/multiMaterial/multiMaterialPlate/verification/README.md'
 
-tutorials/tutorial4.md:
-  - from: 'verification/'
-    url: 'https://github.com/solids4foam/solids4foam/tree/development/tutorials/fluidSolidInteraction/3dTube/verification'
+tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinderPredefinedTFieldMultipleMaterials.md:
+  - from: '../hotCylinder/README.md'
+    page: '/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinder.html'

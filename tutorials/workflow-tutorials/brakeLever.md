@@ -447,7 +447,7 @@ If `nCorrectors` is reached before the momentum equation has converged, the run
 
 ```tip
 For a detailed explanation of the entries in the `solidProperties` dictionary,
- see the [hotSphere](https://www.solids4foam.com/tutorials/tutorial1.html)
+ see the [hotSphere](https://www.solids4foam.com/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotSphere.html)
 tutorial.
 
 For a list of the solid models currently available

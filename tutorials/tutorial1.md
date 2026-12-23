@@ -1,1 +1,3 @@
-../imported/solids4foam/tutorials/solids/thermoelasticity/hotSphere/README.md
+---
+redirect_to: /tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotSphere.html
+---
