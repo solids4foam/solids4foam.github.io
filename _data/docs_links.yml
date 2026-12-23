@@ -401,6 +401,10 @@ documentation/solid-models/linGeomVelocitySolid.md:
   - from: '../nonLinGeomTotalLagVelocitySolid/README.md'
     page: '/documentation/solid-models/nonLinGeomTotalLagVelocitySolid.html'
 
+documentation/solid-models/poroLinGeomSolid.md:
+  - from: '../README.md#under-relaxation-of-the-segregated-approach'
+    page: '/documentation/solid-models/#under-relaxation-of-the-segregated-approach'
+
 documentation/under-the-hood/README.md:
   - from: 'mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md'
     page: '/documentation/material-models/'
