@@ -34,7 +34,7 @@ KEY_PAGES = [
     "about/index.html",
 ]
 SITE = re.compile(
-    r"https?://(?:(?:www\.)?solids4foam\.com|solids4foam\.github\.io)(?=/|$)"
+    r"(?:https?:)?//(?:(?:www\.)?solids4foam\.com|solids4foam\.github\.io)(?=/|$)"
 )
 EXTERNAL = re.compile(r"[a-zA-Z][a-zA-Z0-9+.-]*:|//")
 RAW_TEXT = [
@@ -183,7 +183,7 @@ def main():
                 target = built(os.path.join(os.path.dirname(name), url))
             if not target:
                 faults.append(f"{name}: broken link {link}")
-            elif anchor and target in pages:
+            elif anchor and anchor != "top" and target in pages:
                 if anchor not in pages[target].anchors:
                     faults.append(f"{name}: no such anchor {link}")
 
