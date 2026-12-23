@@ -51,7 +51,8 @@ include `fixedRelaxation`, `Aitken`, `IQNILS`, `weakCoupling` and
 [`NewtonQuasiMonolithic`](fluid-solid-interfaces/quasi-monolithic-fsi.md)
 solves the fluid and solid equations together in one nonlinear system using
 PETSc. Several of these are
-compared in [tutorial 4](../tutorials/tutorial4.md).
+compared in the
+[`3dTube` tutorial](../tutorials/more-tutorials/fluid-solid-interaction/3dTube.md).
 
 The constitutive behaviour of a solid is kept separate from the solid model
 that uses it, so the two can be varied independently:

@@ -7,6 +7,10 @@
 # directory linking every image the page references. Run it after adding a
 # line here; do not hand-write the symlinks.
 #
+# Pages in one directory share its images/ directory. If two of them have
+# different images of the same name, publish one as <page>/README.md, which
+# gives it an images/ directory of its own.
+#
 # A path under _snippets/ is not published as a page: the site.snippets
 # collection makes its content available to other pages instead.
 
@@ -69,18 +73,47 @@ documentation/solid-models/vertexCentredLinGeomSolid.md                         
 documentation/under-the-hood/coloured-finite-difference-jacobian.md                  src/solids4FoamModels/numerics/foamPetscSnesHelper/colouredFiniteDifferenceJacobian/README.md
 documentation/under-the-hood/README.md                                               src/solids4FoamModels/README.md
 documentation/under-the-hood/stabilisation-models.md                                 src/solids4FoamModels/numerics/stabilisationModels/README.md
+tutorials/more-tutorials/fluid-mechanics/circulationModels/healthyHuman.md           tutorials/fluids/circulationModels/healthyHuman/README.md
+tutorials/more-tutorials/fluid-mechanics/circulationModels/pipeClosedLoop/README.md  tutorials/fluids/circulationModels/pipeClosedLoop/README.md
+tutorials/more-tutorials/fluid-mechanics/circulationModels/pipeWindkessel.md         tutorials/fluids/circulationModels/pipeWindkessel/README.md
 tutorials/more-tutorials/fluid-mechanics/cylinderInChannel.md                        tutorials/fluids/cylinderInChannel/README.md
 tutorials/more-tutorials/fluid-mechanics/decayingTaylorGreenVortex.md                tutorials/fluids/decayingTaylorGreenVortex/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/bendingBeamInChannel.md    tutorials/fluids/immersedBoundary/bendingBeamInChannel/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/heartValveInDuct.md        tutorials/fluids/immersedBoundary/heartValveInDuct/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/immersedHronTurekFsi2.md   tutorials/fluids/immersedBoundary/immersedHronTurekFsi2/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/immersedTaylorCouette.md   tutorials/fluids/immersedBoundary/immersedTaylorCouette/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/oscillatingCylinderInChannel.md tutorials/fluids/immersedBoundary/oscillatingCylinderInChannel/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/oscillatingWallStokesLayer.md tutorials/fluids/immersedBoundary/oscillatingWallStokesLayer/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/staticCylinderInChannel.md tutorials/fluids/immersedBoundary/staticCylinderInChannel/README.md
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/translatingCylinderInChannel.md tutorials/fluids/immersedBoundary/translatingCylinderInChannel/README.md
 tutorials/more-tutorials/fluid-mechanics/kovasznayFlow.md                            tutorials/fluids/kovasznayFlow/README.md
+tutorials/more-tutorials/fluid-mechanics/poiseuilleChannel.md                        tutorials/fluids/poiseuilleChannel/README.md
+tutorials/more-tutorials/fluid-mechanics/stagnationPointFlow.md                      tutorials/fluids/stagnationPointFlow/README.md
+tutorials/more-tutorials/fluid-mechanics/taylorCouetteFlow.md                        tutorials/fluids/taylorCouetteFlow/README.md
 tutorials/more-tutorials/fluid-solid-interaction/3dTube.md                           tutorials/fluidSolidInteraction/3dTube/README.md
 tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.md                  tutorials/fluidSolidInteraction/beamInCrossFlow/README.md
+tutorials/more-tutorials/fluid-solid-interaction/blobInTreacle.md                    tutorials/fluidSolidInteraction/blobInTreacle/README.md
 tutorials/more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md             tutorials/fluidSolidInteraction/cavityFlexibleBottom/README.md
 tutorials/more-tutorials/fluid-solid-interaction/cerebralAneurysm.md                 tutorials/fluidSolidInteraction/cerebralAneurysm/README.md
+tutorials/more-tutorials/fluid-solid-interaction/channelLeaflet.md                   tutorials/fluidSolidInteraction/channelLeaflet/README.md
+tutorials/more-tutorials/fluid-solid-interaction/collapsibleChannel.md               tutorials/fluidSolidInteraction/collapsibleChannel/README.md
 tutorials/more-tutorials/fluid-solid-interaction/fillingElasticContainer.md          tutorials/fluidSolidInteraction/fillingElasticContainer/README.md
 tutorials/more-tutorials/fluid-solid-interaction/flexibleDamBreak.md                 tutorials/fluidSolidInteraction/flexibleDamBreak/README.md
+tutorials/more-tutorials/fluid-solid-interaction/hessenthalerFsi.md                  tutorials/fluidSolidInteraction/hessenthalerFsi/README.md
+tutorials/more-tutorials/fluid-solid-interaction/manufacturedSolutionFSI.md          tutorials/fluidSolidInteraction/manufacturedSolutionFSI/README.md
+tutorials/more-tutorials/fluid-solid-interaction/membraneRoof.md                     tutorials/fluidSolidInteraction/membraneRoof/README.md
+tutorials/more-tutorials/fluid-solid-interaction/mokLidDrivenCavity.md               tutorials/fluidSolidInteraction/mokLidDrivenCavity/README.md
+tutorials/more-tutorials/fluid-solid-interaction/oneWayCavity.md                     tutorials/fluidSolidInteraction/oneWayCavity/README.md
 tutorials/more-tutorials/fluid-solid-interaction/perpendicularFlap.md                tutorials/fluidSolidInteraction/perpendicularFlap/README.md
 tutorials/more-tutorials/fluid-solid-interaction/pulmonaryArteries.md                tutorials/fluidSolidInteraction/pulmonaryArteries/README.md
+tutorials/more-tutorials/fluid-solid-interaction/radialTorsionalRing.md              tutorials/fluidSolidInteraction/radialTorsionalRing/README.md
+tutorials/more-tutorials/fluid-solid-interaction/ringAddedMass.md                    tutorials/fluidSolidInteraction/ringAddedMass/README.md
 tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md                    tutorials/fluidSolidInteraction/TurekHron2006/README.md
+tutorials/more-tutorials/fluid-solid-interaction/womersleyTube.md                    tutorials/fluidSolidInteraction/womersleyTube/README.md
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/annularPlate.md           tutorials/solids/beamsPlatesShells/annularPlate/README.md
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/cantileverPlate.md        tutorials/solids/beamsPlatesShells/cantileverPlate/README.md
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/doublyClampedPlate.md     tutorials/solids/beamsPlatesShells/doublyClampedPlate/README.md
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/manufacturedSolutionPlate.md tutorials/solids/beamsPlatesShells/manufacturedSolutionPlate/README.md
 tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/squarePlate.md            tutorials/solids/beamsPlatesShells/squarePlate/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/cooksMembrane.md           tutorials/solids/elastoplasticity/cooksMembrane/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/curvedBeams.md             tutorials/solids/elastoplasticity/curvedBeams/README.md
@@ -88,20 +121,39 @@ tutorials/more-tutorials/solid-mechanics/elastoplasticity/cylinderCrush.md      
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/cylinderExpansion.md       tutorials/solids/elastoplasticity/cylinderExpansion/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/impactBar.md               tutorials/solids/elastoplasticity/impactBar/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/neckingBar.md              tutorials/solids/elastoplasticity/neckingBar/README.md
+tutorials/more-tutorials/solid-mechanics/elastoplasticity/notchedBar.md              tutorials/solids/elastoplasticity/notchedBar/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/perforatedPlate.md         tutorials/solids/elastoplasticity/perforatedPlate/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/pipeCrush.md               tutorials/solids/elastoplasticity/pipeCrush/README.md
 tutorials/more-tutorials/solid-mechanics/elastoplasticity/upsetBillet.md             tutorials/solids/elastoplasticity/upsetBillet/README.md
+tutorials/more-tutorials/solid-mechanics/fracture/crackingBeams.md                   tutorials/solids/fracture/crackingBeams/README.md
+tutorials/more-tutorials/solid-mechanics/fracture/crackingPlateHole.md               tutorials/solids/fracture/crackingPlateHole/README.md
+tutorials/more-tutorials/solid-mechanics/fracture/flatNotchedBarPhaseField.md        tutorials/solids/fracture/flatNotchedBarPhaseField/README.md
+tutorials/more-tutorials/solid-mechanics/fracture/notchedBarGTN.md                   tutorials/solids/fracture/notchedBarGTN/README.md
+tutorials/more-tutorials/solid-mechanics/fracture/notchedBarLemaitre.md              tutorials/solids/fracture/notchedBarLemaitre/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark1.md tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark2.md tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/cantileverVibration.md      tutorials/solids/hyperelasticity/cantileverVibration/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/compressedSpheres.md        tutorials/solids/hyperelasticity/compressedSpheres/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/cooksMembrane.md            tutorials/solids/hyperelasticity/cooksMembrane/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylinderCrush.md            tutorials/solids/hyperelasticity/cylinderCrush/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylindricalPressureVessel.md tutorials/solids/hyperelasticity/cylindricalPressureVessel/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.md       tutorials/solids/hyperelasticity/LandEtAl2015/problem2/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem1.md     tutorials/solids/hyperelasticity/LandEtAl2015/problem1/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem3.md     tutorials/solids/hyperelasticity/LandEtAl2015/problem3/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/longWall.md                 tutorials/solids/hyperelasticity/longWall/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/manufacturedSolution.md     tutorials/solids/hyperelasticity/manufacturedSolution/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/ratCarotid.md               tutorials/solids/hyperelasticity/ratCarotid/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/rigidRotation.md            tutorials/solids/hyperelasticity/rigidRotation/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/rubberSealing.md            tutorials/solids/hyperelasticity/rubberSealing/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/shallowIroning.md           tutorials/solids/hyperelasticity/shallowIroning/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/twistingHemisphere.md       tutorials/solids/hyperelasticity/twistingHemisphere/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/cantilever2d.md            tutorials/solids/linearElasticity/cantilever2d/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/contactPatchTest.md        tutorials/solids/linearElasticity/contactPatchTest/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/cooksMembrane.md           tutorials/solids/linearElasticity/cooksMembrane/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/curvedCantilever.md        tutorials/solids/linearElasticity/curvedCantilever/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/ellipticPlate.md           tutorials/solids/linearElasticity/ellipticPlate/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/flatEndedRigidIndenter.md  tutorials/solids/linearElasticity/flatEndedRigidIndenter/README.md
+tutorials/more-tutorials/solid-mechanics/linearElasticity/manufacturedSolution.md    tutorials/solids/linearElasticity/manufacturedSolution/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/narrowTmember.md           tutorials/solids/linearElasticity/narrowTmember/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/patchTest.md               tutorials/solids/linearElasticity/patchTest/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/plateHole.md               tutorials/solids/linearElasticity/plateHole/README.md
@@ -110,19 +162,21 @@ tutorials/more-tutorials/solid-mechanics/linearElasticity/punch.md              
 tutorials/more-tutorials/solid-mechanics/linearElasticity/rigidCylinderContactBrick.md tutorials/solids/linearElasticity/rigidCylinderContactBrick/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/slidingFrictionBall.md     tutorials/solids/linearElasticity/slidingFrictionBall/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/sphericalCavity.md         tutorials/solids/linearElasticity/sphericalCavity/README.md
+tutorials/more-tutorials/solid-mechanics/linearElasticity/springSupportedBar.md      tutorials/solids/linearElasticity/springSupportedBar/README.md
 tutorials/more-tutorials/solid-mechanics/linearElasticity/wobblyNewton.md            tutorials/solids/linearElasticity/wobblyNewton/README.md
 tutorials/more-tutorials/solid-mechanics/multiMaterial/layeredPipe.md                tutorials/solids/multiMaterial/layeredPipe/README.md
+tutorials/more-tutorials/solid-mechanics/multiMaterial/layeredPipeShear.md           tutorials/solids/multiMaterial/layeredPipeShear/README.md
+tutorials/more-tutorials/solid-mechanics/multiMaterial/multiMaterialPlate.md         tutorials/solids/multiMaterial/multiMaterialPlate/README.md
 tutorials/more-tutorials/solid-mechanics/poroelasticity/rodAndSeabed.md              tutorials/solids/poroelasticity/rodAndSeabed/README.md
 tutorials/more-tutorials/solid-mechanics/poroelasticity/stripFooting.md              tutorials/solids/poroelasticity/stripFooting/README.md
 tutorials/more-tutorials/solid-mechanics/poroelasticity/suctionCaission.md           tutorials/solids/poroelasticity/suctionCaission/README.md
+tutorials/more-tutorials/solid-mechanics/poroelasticity/terzaghiConsolidation.md     tutorials/solids/poroelasticity/terzaghiConsolidation/README.md
 tutorials/more-tutorials/solid-mechanics/thermoelasticity/heatedPlatePlaneStress.md  tutorials/solids/thermoelasticity/heatedPlatePlaneStress/README.md
 tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinder.md             tutorials/solids/thermoelasticity/hotCylinder/hotCylinder/README.md
+tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotCylinderPredefinedTFieldMultipleMaterials.md tutorials/solids/thermoelasticity/hotCylinder/hotCylinderPredefinedTFieldMultipleMaterials/README.md
 tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotSphere.md               tutorials/solids/thermoelasticity/hotSphere/README.md
 tutorials/more-tutorials/solid-mechanics/thermoelasticity/slabCooling.md             tutorials/solids/thermoelasticity/slabCooling/README.md
 tutorials/more-tutorials/solid-mechanics/viscoelasticity/viscoTube.md                tutorials/solids/viscoelasticity/viscoTube/README.md
+tutorials/more-tutorials/thermo-fluid-solid-interaction/flowOverHeatedPlate.md       tutorials/thermoFluidSolidInteraction/flowOverHeatedPlate/README.md
 tutorials/more-tutorials/thermo-fluid-solid-interaction/hotTJunction.md              tutorials/thermoFluidSolidInteraction/hotTJunction/README.md
 tutorials/more-tutorials/thermo-fluid-solid-interaction/thermalCavity.md             tutorials/thermoFluidSolidInteraction/thermalCavity/README.md
-tutorials/tutorial1.md                                                               tutorials/solids/thermoelasticity/hotSphere/README.md
-tutorials/tutorial2.md                                                               tutorials/fluids/cylinderInChannel/README.md
-tutorials/tutorial3.md                                                               tutorials/fluidSolidInteraction/beamInCrossFlow/README.md
-tutorials/tutorial4.md                                                               tutorials/fluidSolidInteraction/3dTube/README.md

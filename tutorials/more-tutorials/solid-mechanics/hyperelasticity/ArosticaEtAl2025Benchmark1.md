@@ -1,0 +1,1 @@
+../../../../imported/solids4foam/tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md

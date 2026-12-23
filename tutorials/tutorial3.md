@@ -1,1 +1,3 @@
-../imported/solids4foam/tutorials/fluidSolidInteraction/beamInCrossFlow/README.md
+---
+redirect_to: /tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.html
+---

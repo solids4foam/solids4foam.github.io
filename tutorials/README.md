@@ -4,6 +4,42 @@ sort: 2
 
 # Tutorials
 
+## Where to start
+
+If you are new to solids4foam, work through these four tutorials in order. The
+first three run with every supported OpenFOAM variant and a standard build of
+solids4foam; the last one also needs
+[PETSc](../installation/installFromSource.md#petsc).
+
+1. **A solid:**
+   [`hotSphere`](more-tutorials/solid-mechanics/thermoelasticity/hotSphere.md),
+   a spherical vessel under internal pressure and heating. Its page explains the
+   files of a solids4foam case one by one: the displacement and temperature
+   boundary conditions, the solid model, the mechanical law and the solver
+   output.
+2. **A fluid:**
+   [`cylinderInChannel`](more-tutorials/fluid-mechanics/cylinderInChannel.md),
+   the flow past a cylinder, with vortices in its wake. It shows how a
+   solids4foam fluid case differs from a standard OpenFOAM one.
+3. **A fluid and a solid together:**
+   [`cavityFlexibleBottom`](more-tutorials/fluid-solid-interaction/cavityFlexibleBottom.md),
+   the flow over a cavity with an elastic floor, which sags by about 0.2 m before
+   it settles. The `fluid` and `solid` regions each have their own files, and
+   `constant/fsiProperties` couples them.
+4. **The choice of coupling:**
+   [`3dTube`](more-tutorials/fluid-solid-interaction/3dTube.md), a pressure pulse
+   in an elastic tube. It compares the coupling methods; the choice matters here,
+   as the solid is only slightly denser than the fluid.
+
+[Running the tutorials](#running-the-tutorials-using-a-native-installation)
+describes how to copy the cases and run them. For general advice on fluid-solid
+interaction cases, see the
+[tips in `beamInCrossFlow`](more-tutorials/fluid-solid-interaction/beamInCrossFlow.md#tips-for-fluid-solid-analyses).
+To go from a CAD file to a stress result, continue with the
+[workflow tutorials](workflow-tutorials/README.md).
+
+---
+
 ## Overview
 
 The solids4foam tutorials are organised into fluids, solids, fluid-solid
@@ -131,5 +167,11 @@ created in the docker container:
 ---
 
 ## Tutorial Guides
+
+A label in brackets, such as _OpenFOAM.com only_, marks a tutorial that does not
+run with every supported OpenFOAM variant; one without a label runs with
+OpenFOAM.com, OpenFOAM.org and foam-extend. Some tutorials also need PETSc or
+other software, as their pages describe. If something is missing, the `Allrun`
+script normally says so and stops.
 
 {% include list.liquid all=true %}

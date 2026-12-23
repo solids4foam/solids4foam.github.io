@@ -93,7 +93,12 @@ link() {
     local link_path="$1" target="$2" rel
     rel="$(relative_to "$link_path" "$target")"
 
-    wanted["$link_path"]=1
+    if [ "${wanted[$link_path]:-$rel}" != "$rel" ]; then
+        echo "error: $link_path is wanted for both ${wanted[$link_path]} and" \
+             "$rel; publish one of the pages as <page>/README.md" >&2
+        exit 1
+    fi
+    wanted["$link_path"]="$rel"
 
     if [ -L "$link_path" ] && [ "$(readlink "$link_path")" = "$rel" ]; then
         if [ ! -e "$link_path" ]; then

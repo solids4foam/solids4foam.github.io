@@ -450,7 +450,7 @@ mechanical
 In the `constant/solidProperties` file, we choose the solver type,
 solution tolerances, and the maximum number of iterations per time step
 (`nCorrectors`). More information regarding entries in `solidProperties`
-can be found in the [`hotSphere`](https://www.solids4foam.com/tutorials/tutorial1.html)
+can be found in the [`hotSphere`](https://www.solids4foam.com/tutorials/more-tutorials/solid-mechanics/thermoelasticity/hotSphere.html)
 tutorial case. The chosen solver is the same as in `plateHole` tutorial;
 `linearGeometryTotalDisplacement`, which is a segregated solver for small
 strains and rotations. For a list of the solid models currently available

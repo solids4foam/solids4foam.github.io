@@ -1,0 +1,63 @@
+# The tutorials whose ./Allrun, without options, does not run with every
+# supported OpenFOAM variant (OpenFOAM.com, OpenFOAM.org and foam-extend).
+#
+# The key is the path of the page and the value a short label, which the lists
+# of tutorials show after the link. A tutorial that is not listed runs with all
+# three. The labels follow the checks at the start of each tutorial's Allrun,
+# e.g. solids4Foam::caseDoesNotRunWithFoamExtend.
+
+tutorials/more-tutorials/fluid-mechanics/circulationModels/healthyHuman.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/circulationModels/pipeClosedLoop/README.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/circulationModels/pipeWindkessel.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/decayingTaylorGreenVortex.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/bendingBeamInChannel.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/heartValveInDuct.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/immersedHronTurekFsi2.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/immersedTaylorCouette.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/oscillatingCylinderInChannel.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/oscillatingWallStokesLayer.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/staticCylinderInChannel.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/immersedBoundary/translatingCylinderInChannel.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/kovasznayFlow.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/poiseuilleChannel.md: not foam-extend
+tutorials/more-tutorials/fluid-mechanics/stagnationPointFlow.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-mechanics/taylorCouetteFlow.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/TurekHron2006.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/beamInCrossFlow.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/cerebralAneurysm.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/channelLeaflet.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/fillingElasticContainer.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/hessenthalerFsi.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/manufacturedSolutionFSI.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/membraneRoof.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/mokLidDrivenCavity.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/pulmonaryArteries.md: not foam-extend
+tutorials/more-tutorials/fluid-solid-interaction/radialTorsionalRing.md: OpenFOAM.com only
+tutorials/more-tutorials/fluid-solid-interaction/womersleyTube.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/annularPlate.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/cantileverPlate.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/doublyClampedPlate.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/manufacturedSolutionPlate.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/beamsPlatesShells/squarePlate.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/elastoplasticity/curvedBeams.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/elastoplasticity/impactBar.md: not OpenFOAM.org
+tutorials/more-tutorials/solid-mechanics/elastoplasticity/upsetBillet.md: not OpenFOAM.org
+tutorials/more-tutorials/solid-mechanics/fracture/crackingBeams.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/fracture/crackingPlateHole.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark1.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark2.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem1.md: foam-extend only by default
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/LandEtAl2015Problem3.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/compressedSpheres.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylinderCrush.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/cylindricalPressureVessel.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/idealisedVentricle.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/rubberSealing.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/shallowIroning.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/twistingHemisphere.md: foam-extend only
+tutorials/more-tutorials/solid-mechanics/linearElasticity/curvedCantilever.md: OpenFOAM.com only
+tutorials/more-tutorials/solid-mechanics/linearElasticity/punch.md: not OpenFOAM.org
+tutorials/more-tutorials/solid-mechanics/linearElasticity/slidingFrictionBall.md: not OpenFOAM.org
+tutorials/more-tutorials/solid-mechanics/linearElasticity/sphericalCavity.md: not OpenFOAM.org
+tutorials/more-tutorials/solid-mechanics/linearElasticity/wobblyNewton.md: OpenFOAM.com only
+tutorials/more-tutorials/thermo-fluid-solid-interaction/hotTJunction.md: not OpenFOAM.org
