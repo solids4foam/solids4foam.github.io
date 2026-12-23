@@ -15,6 +15,7 @@ plugins:
   - jemoji
   - jekyll-avatar
   - jekyll-mentions
+  - jekyll-include-cache
   - jekyll-redirect-from
 
 exclude:
