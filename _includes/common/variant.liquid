@@ -1,0 +1,5 @@
+{%- comment -%}
+    The label of a tutorial that only runs with some OpenFOAM variants.
+{%- endcomment -%}
+{%- assign variant = site.data.tutorial_variants[include.path] -%}
+{%- if variant %} (_{{ variant }}_){% endif -%}
