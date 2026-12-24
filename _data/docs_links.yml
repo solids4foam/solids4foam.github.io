@@ -394,6 +394,8 @@ documentation/solid-models/poroLinGeomSolid.md:
     page: '/documentation/solid-models/#under-relaxation-of-the-segregated-approach'
 
 documentation/under-the-hood/README.md:
+  - from: '../../CONTRIBUTING.md'
+    page: '/about/contributing/'
   - from: 'mechanicalConstitutiveLaw/mechanicalConstitutiveLaws/README.md'
     page: '/documentation/material-models/'
 
