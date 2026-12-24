@@ -132,6 +132,7 @@ tutorials/more-tutorials/solid-mechanics/fracture/notchedBarGTN.md              
 tutorials/more-tutorials/solid-mechanics/fracture/notchedBarLemaitre.md              tutorials/solids/fracture/notchedBarLemaitre/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark1.md tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark1/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/ArosticaEtAl2025Benchmark2.md tutorials/solids/hyperelasticity/ArosticaEtAl2025/benchmark2/README.md
+tutorials/more-tutorials/solid-mechanics/hyperelasticity/blockPunch.md               tutorials/solids/hyperelasticity/blockPunch/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/cantileverVibration.md      tutorials/solids/hyperelasticity/cantileverVibration/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/compressedSpheres.md        tutorials/solids/hyperelasticity/compressedSpheres/README.md
 tutorials/more-tutorials/solid-mechanics/hyperelasticity/cooksMembrane.md            tutorials/solids/hyperelasticity/cooksMembrane/README.md
