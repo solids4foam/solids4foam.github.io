@@ -82,9 +82,38 @@ the following OpenFOAM versions are supported:
 |                     | OpenFOAM-v2312 -> OpenFOAM-v2606 |
 |                     | OpenFOAM-9                       |
 
+For foam-extend-4.1, see [below](#foam-extend-41-revisions) which revisions are
+supported.
+
 solids4foam is primarily developed using the OpenFOAM.com variant of OpenFOAM
  (i.e., OpenFOAM-v2512); consequently, this is the recommended variant for using
  solids4foam.
+
+#### foam-extend-4.1 revisions
+
+The foam-extend-4.1 sources changed after the release, but the version number
+did not. solids4foam supports two revisions:
+
+| foam-extend-4.1 revision                  | Git reference                      |
+| ----------------------------------------- | ---------------------------------- |
+| `v4.1` release (October 2019)             | tag `v4.1` (`76ec96ae2dcb`)        |
+| Latest `master` (July 2021)               | `70b064d0f`                        |
+
+The automatic tests of solids4foam and its Docker images use the `v4.1` release.
+The latest `master` is tested by hand only.
+
+Both revisions need changes to a few foam-extend files, and these are not the same
+for each solids4foam version: see the next section.
+
+To see which revision you have, run `git rev-parse HEAD` in the foam-extend
+directory. For a source tree without git, source foam-extend and run:
+
+```bash
+grep -c "meshObjectBase::allDelete" $FOAM_SRC/foam/meshes/polyMesh/polyMesh.C
+```
+
+It prints `0` for the release, and `1` for the latest `master` and the other
+revisions since 20 March 2020.
 
 ### Optional fixes for the OpenFOAM installation
 
@@ -101,10 +130,21 @@ export S4F_NO_FILE_FIXES=0 && ./Allwmake -j
 To make these fixes, follow the instructions from the `Allwmake` script when
 [building solids4foam](#building-solids4foam).
 
-See the upstream
-[Optional Fixes page](https://github.com/solids4foam/solids4foam/blob/master/optionalFixes/README.md)
-for further details
-on these optional changes.
+The fixes depend on the solids4foam version, so read the page of the version that
+you build:
+
+- [Optional fixes for solids4foam-v2.4](https://github.com/solids4foam/solids4foam/blob/v2.4/optionalFixes/README.md)
+- [Optional fixes for the `development` branch](https://github.com/solids4foam/solids4foam/blob/development/optionalFixes/README.md)
+
+For foam-extend-4.1, the main difference is the `meshObjectBase.H` fix:
+
+- **solids4foam-v2.4** asks for it with both foam-extend-4.1 revisions.
+- **The `development` branch**, from which v3.0 will be released, asks for it with
+  the `v4.1` release of foam-extend only. Without the fix, cases in which the mesh
+  topology changes, such as the `crackingBeams` tutorial, can stop with a
+  segmentation fault there. Do not use the fix with the latest `master` of
+  foam-extend-4.1: if you made it for solids4foam-v2.4, restore the original file
+  and rebuild foam-extend.
 
 ---
 
