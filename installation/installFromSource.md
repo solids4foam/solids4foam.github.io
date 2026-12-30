@@ -146,6 +146,13 @@ For foam-extend-4.1, the main difference is the `meshObjectBase.H` fix:
   foam-extend-4.1: if you made it for solids4foam-v2.4, restore the original file
   and rebuild foam-extend.
 
+With the latest `master` of foam-extend-4.1 and without this fix, the
+`solids4Foam` solver of `development` ends normally, but some utilities of
+foam-extend itself, such as `sample`, end with a segmentation fault after they print `End` and write
+their results. A tutorial that uses them, such as `pressurisedCylinder`, then
+reports an error. If the log of the utility contains `End`, its results are
+complete and the error can be ignored.
+
 ---
 
 ### Dependencies
