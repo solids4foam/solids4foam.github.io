@@ -32,6 +32,13 @@ Instructions for adding a new entry are at the bottom of the document
 
 Publications are listed in reverse chronological order.
 
+Jump to: [2026](#2026) · [2025](#2025) · [2024](#2024) · [2023](#2023) ·
+[2022](#2022) · [2021](#2021) · [2020](#2020) · [2019](#2019) · [2018](#2018) ·
+[2017](#2017) · [2016](#2016) · [2015](#2015) · [2014](#2014) · [2013](#2013) ·
+[2012](#2012) · [2011](#2011) · [2007](#2007)
+
+### 2026
+
 🟣 A. Mullen-Hales, P. Castrillo, and P. Cardiff, (2026).
 [**Mixed Pressure-Displacement Finite-Volume Solid Mechanics: Algebraically
 Monolithic Formulations with Generalised Pressure Stabilisation and
@@ -42,6 +49,7 @@ _arXiv:2612.27297._
 [**gncSolids4Foam: A Zero-Dependency, Bitwise-Verified GPU-Native Finite Volume
 Solid Mechanics and Incompressible FSI Suite**](https://doi.org/10.48550/arXiv.2612.26766),
 _arXiv:2612.26766._
+(Independent development by another group, not part of the solids4foam project.)
 
 🟢 F. Ahmadi Godini, S. Verma, B. Rostami, F. Farnia, B. Conrad, L. Lamborn, V.
 Vorontsov, and A. Hemmati, (2026).
@@ -55,6 +63,12 @@ Esterer, Z. Major, G. Seebach, P. Cardiff, V. Seiter, A. Gruber, and M. Gmeiner,
 [**Simulation Process and Data Management for an Automated Fluid-Structure
 Interaction Workflow of Cerebral Aneurysms**](https://doi.org/10.59972/0e2vgh3n),
 _Engineering Modelling, Analysis and Simulation_, 4(1).
+
+🟣 F. Ramirez-Velandia, I. L. Oliveira, N. A. Sakthiyendran, E. O. Mensah, P.
+Cardiff, R. T. Tatit, C. E. Baccin, J. L. Gasche, and C. S. Ogilvy, (2026).
+[**Fluid-structure Interaction Analysis of Residual Intracranial Aneurysms After
+Clipping: Hemodynamic and Mechanical Effects of Clip Placement**](https://doi.org/10.48550/arXiv.2612.31602),
+_arXiv:2612.31602._
 
 🟣 A. N. Nuriev, B. Affane, and A. Pozdeeva, (2026).
 [**The rigid finite element method for fast fluid–structure interaction of
@@ -167,6 +181,18 @@ _International Journal for Numerical Methods in Engineering_ , 127(3), e70268.
 [**Best Practices for Axial Flow-Induced Vibration (FIV) Simulation in Nuclear
 Applications**](https://doi.org/10.3390/jne7010003),
 _Journal of Nuclear Engineering, 7_(1), 3.
+
+🔵 D. Kelly, C. Valeti, and P. Cardiff, (2026).
+[**Coupling a 3D Finite-Volume Left Ventricular Model with 0D Lumped Parameter
+Circulation using OpenFOAM**](https://doi.org/10.13140/RG.2.2.23871.37285),
+_Presentation, ResearchGate._
+
+🔵 D. Kelly and P. Cardiff, (2026).
+[**Towards Coupling a 3D Heart Model with a 0D Closed-Loop Circulation in
+OpenFOAM**](https://doi.org/10.13140/RG.2.2.14560.75521),
+_Presentation, ResearchGate._
+
+### 2025
 
 🟢 S. Bali, A. Taran, Ž. Tuković, V. Pakrashi, and P. Cardiff, (2025).
 [**beamFoam: A Cell-Centred Finite Volume Solver for Nonlinear
@@ -348,6 +374,8 @@ _International Journal for Numerical Methods in Engineering, 126: e7640._
 [**Developing a Morphing Wingtip: Aeroelastic Design and FSI Analysis.**](https://doi.org/10.2514/6.2025-0283),
 _AIAA SCITECH 2025 Forum, Florida._
 
+### 2024
+
 🟢 S. Levie and P. Cardiff, (2024).
 [**Accelerated segregated finite volume solvers for linear elastostatics using
 machine learning**](https://doi.org/10.1016/j.advengsoft.2024.103763),
@@ -457,6 +485,8 @@ _BMC Oral Health, 24 (1), art. no. 87_.
 [**A finite-volume implementation of the phase-field model for brittle fracture
 with adaptive mesh refinement**](https://doi.org/10.1016/j.compgeo.2023.105921),
 _Computers and Geotechnics, Volume 165, 2024, 105921, ISSN 0266-352X_.
+
+### 2023
 
 🟣 G. R. Krishna Chand Avatar, C. Dangi, and P. Pushkar, (2023).
 [**A numerical study on the influence of geometry on the rupture risk of
@@ -599,6 +629,8 @@ _18th OpenFOAM Workshop, University of Genoa, Italy._
 contact.**](http://dx.doi.org/10.13140/RG.2.2.18438.75848)
 _18th OpenFOAM Workshop, University of Genoa, Italy._
 
+### 2022
+
 🟢 S. A. Rodriguez Luzardo and P. Cardiff, (2022).
 [**A General Approach for Running Python Codes in OpenFOAM Using an Embedded
 pybind11 Python Interpreter**](https://doi.org/10.51560/ofj.v2.79),
@@ -691,6 +723,8 @@ _2nd CCP-WSI Hackathon, University of Exeter, UK._
 [**Finite Volume Implementation of Damage Mechanics and Fracture Models.**](https://www.researchgate.net/publication/354497124_Finite_Volume_Implementation_of_Damage_Mechanics_and_Fracture_Models)
 _Complas 2021, Barcelona, Spain._
 
+### 2021
+
 🟢 P. Brousseau, M. Benaouicha, and S. Guillou, (2021).
 [**Hydrodynamic Efficiency Analysis of a Flexible Hydrofoil Oscillating in a
 Moderate Reynolds Number Fluid Flow**](https://doi.org/10.3390/en14144370),
@@ -769,6 +803,8 @@ _16th OpenFOAM Workshop, Dublin, Ireland._
 incompressible hyperelastic materials,**](https://www.researchgate.net/publication/352480382_Semicoupled_numerical_strategy_to_solve_large-strain_motion_of_incompressible_hyperelastic_materials)
 _16th OpenFOAM Workshop, Dublin, Ireland._
 
+### 2020
+
 🟣 L. R. Azevedo, P. Cardiff, F. J. Galindo-Rosales, and M. Schäfer, (2020).
 [**A block-coupled Finite Volume methodology for problems of large strain and
 large displacement**](https://doi.org/10.48550/arXiv.2009.06408),
@@ -799,6 +835,8 @@ _15th OpenFOAM Workshop, Virginia Tech, USA._
 🔵 L. Huang, L. Bennetts, P. Cardiff, H. Jasak, Ž. Tuković, G. Thomas (2020).
 [**The implication of elastic deformation in wave-ice interaction**](https://www.researchgate.net/publication/342305097_The_implication_of_elastic_deformation_in_wave-ice_interaction)
 _15th OpenFOAM Workshop, Virginia Tech, USA._
+
+### 2019
 
 🔴 Ž. Tuković, M. Bukač, P. Cardiff, H. Jasak, and A. Ivanković, (2019).
 [**Added mass partitioned fluid-structure interaction solver based on a Robin
@@ -837,6 +875,8 @@ _International Workshop on Water Waves and Floating Bodies, Australia._
 Application in Biomechanics,**
 _Proceedings of 10nd Congress of Croatian Society of mechanics, pp. 343–349._
 
+### 2018
+
 🟢 Ž. Tuković, A. Karač, P. Cardiff, H. Jasak, and A. Ivanković, (2018).
 [**OpenFOAM finite volume solver for fluid-solid interaction**](https://doi.org/10.21278/TOF.42301),
 _Transactions of FAMENA, 42(3),_ 1–31.
@@ -862,6 +902,8 @@ _2nd Iberian OpenFOAM Meeting, Spain._
 effect of Arthritis, Arthrodesis and Arthroplasty**](https://www.researchgate.net/publication/326381359_A_study_on_the_altered_contact_characteristics_of_the_ankle_joint_as_an_effect_of_Arthritis_Arthrodesis_and_Arthroplasty)
 _World Congress of Biomechanics, Dublin._
 
+### 2017
+
 🟠 İ. Özküçük, (2017).
 [**Quasi-Newton and artificial compressibility based partitioned algorithms for
 strongly coupled fluid structure interactions**](https://hdl.handle.net/11527/15722),
@@ -886,6 +928,8 @@ simulations**](https://www.researchgate.net/publication/319434216_An_Eulerian-in
 _IUTAM Symposium on Multi-scale Fatigue, Fracture and Damage of Materials in
 Harsh Environments, National University of Ireland, Ireland_
 
+### 2016
+
 🟢 Cardiff, P., Tuković, Ž., Jasak, H., & Ivanković, A. (2016).
 [**A block-coupled Finite Volume methodology for linear elasticity and
 unstructured meshes**](https://doi.org/10.1016/j.compstruc.2016.07.004).
@@ -907,10 +951,14 @@ _11th OpenFOAM Workshop, Guimarães, Portugal._
 [**Updates on a block coupled solver for linear elasticity**](http://dx.doi.org/10.13140/RG.2.1.3413.5920)
 _4th UK and Eire FOAM/OpenFOAM user day, University of Exeter, UK._
 
+### 2015
+
 🟢 Tang, T., Hededal, O., & Cardiff, P. (2015).
 [**On finite volume method implementation of poro-elasto-plasticity soil model**](https://doi.org/10.1002/nag.2361).
 _International Journal for Numerical and Analytical Methods in Geomechanics,
 39(13), 1410-1430._
+
+### 2014
 
 🟢 Cardiff, P., Karač, A., & Ivanković, A. (2014).
 [**A large strain finite volume method for orthotropic bodies with general
@@ -929,6 +977,8 @@ Workshop, University of Zagreb, Zagreb, Croatia._
 [**Nonlinear solid mechanics in OpenFOAM**](http://dx.doi.org/10.13140/RG.2.1.3335.0481)
 _9th OpenFOAM Workshop, University of Zagreb, Zagreb, Croatia._
 
+### 2013
+
 🟢 Ž. Tuković, A. Ivanković, and A. Karač, (2013),
 [**Finite-volume stress analysis in multi-material linear elastic body**](https://doi.org/10.1002/nme.4390),
 _International Journal for Numerical Methods in Engineering, vol. 93, no. 4, pp.
@@ -938,6 +988,8 @@ _International Journal for Numerical Methods in Engineering, vol. 93, no. 4, pp.
 [**An open-source finite volume method for computational solid mechanics**](https://www.researchgate.net/publication/259177329_An_open-source_finite_volume_method_for_computational_solid_mechanics)
 _Joint Symposium of Irish Mechanics Society and Irish Society for Scientific and
 Engineering Computation, UCD, Ireland_
+
+### 2012
 
 🟠 P. Cardiff, (2012),
 [**Development of the finite volume method for hip joint stress analysis**](https://researchrepository.ucd.ie/entities/publication/4dfe0eca-2a5f-463b-a94c-f152953f2b38/details).
@@ -953,9 +1005,13 @@ _Computational Materials Science, 64, 283-284._
 non-orthogonal meshes**](http://dx.doi.org/10.13140/2.1.3435.8725),
 _7th OpenFOAM Workshop, Technische Universität Darmstadt, Germany._
 
+### 2011
+
 🔵 P. Cardiff, A. Ivanković, D. FitzPatrick, R. Flavin, A. Karač, (2011),
 [**Contact Stress Analysis in OpenFOAM: Application to Hip Joint Bones**](http://dx.doi.org/10.13140/RG.2.1.3216.9844)
 _6th OpenFOAM Workshop, Penn State University, USA_
+
+### 2007
 
 🟢 Ž. Tuković and H. Jasak, (2007),
 [**Updated lagrangian finite volume solver for large deformation dynamic
@@ -964,8 +1020,10 @@ _Transactions of FAMENA, vol. 31, no. 1, pp. 55–70_.
 
 ---
 
-**Other publications on the subject of the application of the finite volume
-method to solid mechanics can be found in:**
+## Other publications
+
+Other publications on the subject of the application of the finite volume method
+to solid mechanics can be found in:
 
 🟢 P. Cardiff and I. Demirdžić, (2021)
 [**Thirty Years of the Finite Volume Method for Solid Mechanics.**](https://doi.org/10.1007/s11831-020-09523-0)
@@ -982,8 +1040,8 @@ these steps:
    This will bring you to the source code for this page on the GitHub
    repository.
 2. Click on "Edit the file in your fork of the repository" (pencil symbol)
-3. Add your work to the markdown file, following the same formatting as other
-   entries.
+3. Add your work to the markdown file under the heading of its year, following the
+   same formatting as other entries.
 4. Click on "Commit changes..." to commit these changes to your fork of the
    repository.
 5. Click "Create a Pull Request" to request these changes.
