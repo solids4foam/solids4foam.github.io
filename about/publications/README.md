@@ -232,7 +232,7 @@ Gollwitzer, J. Oberndorfer, N. Stroh, M. Giretzlehner, M. Sonnberger, A. Gruber,
 P.-R. Rauch, and M. Gmeiner, (2025).
 [**Fluid structure Interaction analysis for rupture risk assessment in patients
 with middle cerebral artery aneurysms**](https://doi.org/10.1038/s41598-024-85066-9),
-_Scientific Reports_, 15, 1965.
+_Scientific Reports_, 15(1), 1965.
 
 🟢 S. Bali, Ž. Tuković, P. Cardiff, A. Ivanković, and V. Pakrashi, (2025).
 [**A finite volume adaptation of beam-to-beam contact interactions implemented
@@ -317,7 +317,7 @@ _20th OpenFOAM Workshop, Austrian Institute of Technology, Vienna, Austria._
 
 🔵 C. McAlister, A. Taran, M. Campbell, S. Bali,
 M. Karimirad, V. Pakrashi, P. Cardiff, (2025).
-**[Validation of a finite volume Simo-Reissner beam
+[**Validation of a finite volume Simo-Reissner beam
 method for moored floating solar platforms**](https://www.researchgate.net/publication/393662435_Validation_Of_A_Finite_Volume_Simo-Reissner_Beam_Method_For_Moored_Floating_Solar_Platforms),
 _20th OpenFOAM Workshop, Austrian Institute of Technology, Vienna, Austria._
 
@@ -327,7 +327,7 @@ of Mindlin thick plates in solids4foam**,
 _20th OpenFOAM Workshop, Austrian Institute of Technology, Vienna, Austria._
 
 🔵 A. Taran, S. Bali, Ž. Tuković, V. Pakrashi, P. Cardiff, (2025).
-**[A unified framework for coupled fluid-mooring modelling in OpenFOAM**](https://www.researchgate.net/publication/393640676_A_unified_framework_for_coupled_fluid-mooring_modelling_in_OpenFOAM),
+[**A unified framework for coupled fluid-mooring modelling in OpenFOAM**](https://www.researchgate.net/publication/393640676_A_unified_framework_for_coupled_fluid-mooring_modelling_in_OpenFOAM),
 _20th OpenFOAM Workshop, Austrian Institute of Technology, Vienna, Austria._
 
 🔵 R. Ribeiro, B. Ramoa, R. Costa, J.M. Nobrega, (2025).
@@ -400,7 +400,7 @@ _IOP Conference Series: Materials Science and Engineering_, 1312(1), 012008.
 (2024).
 [**Structural Mechanic Characteristics of Stable Cerebral Aneurysms**](https://doi.org/10.1109/EMBC53108.2024.10782595),
 _46th Annual International Conference of the IEEE Engineering in Medicine and
-Biology Society (EMBC)._
+Biology Society (EMBC), pp. 1–4._
 
 🔵 S. Ahmadizade, S. Verma, and A. Hemmati, (2024).
 [**Assessment of flow-induced stresses in spiral weld pipes with bends**](https://doi.org/10.23967/wccm.2024.034),
